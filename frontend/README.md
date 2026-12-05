@@ -18,6 +18,8 @@ py -m uvicorn backend.app.main:app
 
 Overview, Weather Simulator and Methodology are available. The app reads the model status before requesting results. When the API is offline or the model needs training, the UI shows the status and keeps numerical results out of view. Use the backend's demo artefacts to try the simulator before the first trained model is available.
 
+Methodology prefers `/api/meta/features`. Without live metadata, it shows the names, groups, units and descriptions exported in the `artifacts-v1` feature catalogue, including IMD and monthly departures. Training ranges come from the live API.
+
 ```sh
 npm test
 npm run build

@@ -70,10 +70,21 @@ test('renders weather feature names from the API list', async () => {
     { name: 't_max', unit: '°C', group: 'heat', description: 'Mean daily maximum temperature', min: null, max: 45 },
   ])
   renderApp('/method')
-  const rainfall = (await screen.findByRole('rowheader', { name: 'p_tot' })).closest('tr')!
+  await screen.findByRole('columnheader', { name: 'Training range' })
+  const rainfall = screen.getByRole('rowheader', { name: 'p_tot' }).closest('tr')!
   expect(within(rainfall).getByRole('cell', { name: '0 to 1800' })).toBeVisible()
   const heat = screen.getByRole('rowheader', { name: 't_max' }).closest('tr')!
   expect(within(heat).getByRole('cell', { name: '— to 45' })).toBeVisible()
+})
+
+test('shows the published IMD and monthly definitions while the API is unavailable', async () => {
+  vi.spyOn(api, 'status').mockRejectedValue(new TypeError('Failed to fetch'))
+  renderApp('/method')
+  expect(await screen.findByRole('alert')).toHaveTextContent('The model API is unavailable')
+  const feature = screen.getByRole('rowheader', { name: 'imd_tx_m5_anom' }).closest('tr')!
+  expect(within(feature).getByRole('cell', { name: '°C' })).toBeVisible()
+  expect(within(feature).getByRole('cell', { name: 'Month 5 of season: Tmax departure from normal' })).toBeVisible()
+  expect(screen.queryByRole('columnheader', { name: 'Training range' })).not.toBeInTheDocument()
 })
 
 test('reloads districts, submits weather changes, and handles a simulator error', async () => {

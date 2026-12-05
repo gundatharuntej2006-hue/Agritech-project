@@ -1,4 +1,4 @@
-"""Render the three Chapter 5.2 climate-impact figures from project artefacts."""
+"""Render report figures from the published model and climate artefacts."""
 
 import argparse
 import json
@@ -21,9 +21,28 @@ DISTRICT = ["state", "district"]
 LOSS, GAIN, MISSING = "#a92e36", "#2166ac", "#d6d9dc"
 INK, MUTED, GRID = "#22303a", "#485865", "#dce2e7"
 FIGURE_NAMES = {
+    "funnel": "fig1_funnel.png",
+    "per_crop": "fig2_per_crop.png",
+    "ablation": "fig3_ablation.png",
     "scenarios": "fig4_scenarios.png",
     "map": "fig5_map.png",
     "curves": "fig6_curves.png",
+}
+FUNNEL_STAGES = {
+    "raw": "Raw crop observations",
+    "in_scope": "Within the study scope",
+    "tonne_crops": "Production measured in tonnes",
+    "area_prod_present": "Area and production available",
+    "area_ge_min": "Meets minimum planted area",
+    "tails_trimmed": "After trimming yield extremes",
+    "matched_weather": "District matched to weather",
+    "joined_weather": "Seasonal weather joined",
+    "series_ge_min_years": "Meets minimum series length",
+}
+ABLATION_LABELS = {
+    "identity_only": "Identity only",
+    "weather_only": "Weather only",
+    "identity_weather": "Identity + weather",
 }
 FEATURE_LABELS = {
     "t_max": "Mean daily maximum temperature (°C)",
@@ -38,6 +57,61 @@ FEATURE_LABELS = {
 def read_json(path):
     with path.open(encoding="utf-8") as source:
         return json.load(source)
+
+
+def funnel_figure(log):
+    stages = [(label, log[key]) for key, label in FUNNEL_STAGES.items() if key in log]
+    if not stages:
+        raise ValueError("filter_log.json contains no observation counts.")
+    labels, values = zip(*stages, strict=True)
+    fig, ax = plt.subplots(figsize=(8.1, 4.5), layout="constrained")
+    fig.suptitle("Crop observations through the data pipeline", weight="bold")
+    bars = ax.barh(labels, values, color=GAIN, height=0.58)
+    ax.bar_label(bars, labels=[f"{value:,}" for value in values], padding=5, fontsize=9)
+    ax.invert_yaxis()
+    ax.margins(x=0.18)
+    ax.set_xlabel("Observations remaining")
+    ax.grid(axis="x", color=GRID)
+    ax.set_axisbelow(True)
+    return fig
+
+
+def skill_figure(rows, label_key, title, *, tall=False):
+    if not rows:
+        raise ValueError(f"No rows are available for {title}.")
+    fig, ax = plt.subplots(figsize=(8.1, max(3.1, 1.65 + len(rows) * 0.235)), layout="constrained")
+    fig.suptitle(title, weight="bold")
+    labels = []
+    for y, row in enumerate(rows):
+        key = row[label_key]
+        labels.append(key if tall else ABLATION_LABELS.get(key, key))
+        skill = row["skill"]
+        low, high = row["ci"]
+        if any(value is None for value in (skill, low, high)):
+            ax.annotate("Unavailable", (0, y), textcoords="offset points", xytext=(5, 0), va="center", color=MUTED)
+            continue
+        skill, low, high = (value * 100 for value in (skill, low, high))
+        ax.barh(y, skill, height=0.59, color=GAIN if low > 0 else "#a1b5c5")
+        ax.hlines(y, low, high, color=INK, lw=1)
+        ax.vlines((low, high), y - 0.12, y + 0.12, color=INK, lw=1)
+        edge = min(skill, low) if skill < 0 else max(skill, high)
+        rounded = round(skill, 2)
+        label = f"{rounded:+.2f}%" if rounded else "0.00%"
+        ax.annotate(label, (edge, y), textcoords="offset points",
+                    xytext=(-5 if skill < 0 else 5, 0), ha="right" if skill < 0 else "left",
+                    va="center", fontsize=8)
+    ax.set_yticks(range(len(rows)), labels, fontsize=8 if tall else 10)
+    ax.set_ylim(len(rows) - 0.6, -0.4)
+    ax.axvline(0, color=MUTED, lw=0.9)
+    ax.margins(x=0.24)
+    ax.set_xlabel("Skill versus trend-only (%) with 95% confidence intervals")
+    ax.grid(axis="x", color=GRID)
+    ax.set_axisbelow(True)
+    fig.legend(handles=[
+        Patch(facecolor=GAIN, label="95% CI above zero"),
+        Patch(facecolor="#a1b5c5", label="95% CI reaches zero or below"),
+    ], loc="outside lower center", ncols=2, frameon=False, fontsize=9)
+    return fig
 
 
 def scenarios_figure(insights):
@@ -152,12 +226,11 @@ def curves_figure(curves, selected):
     return fig
 
 
-def render(artifacts, output, requested):
+def climate_plots(artifacts, requested):
     insights_dir = artifacts / "insights"
-    metrics = read_json(artifacts / "metrics.json")
     insights = read_json(insights_dir / "insights.json")
-    if metrics.get("is_demo") is not False or insights.get("is_demo") is not False:
-        raise ValueError("Report figures require non-demo metrics and climate insights.")
+    if insights.get("is_demo") is not False:
+        raise ValueError("Report figures require non-demo climate insights.")
     curves = read_json(insights_dir / "response_curves.json")
     selected = select_curves(curves, requested)
     boundaries = insights_dir / "districts.geojson"
@@ -165,6 +238,29 @@ def render(artifacts, output, requested):
         raise FileNotFoundError(f"Required map input is missing: {boundaries}. Run figures/make_map_data.py first.")
     geo = gpd.read_file(boundaries)
     ranking = pd.read_csv(insights_dir / "vulnerability.csv", usecols=[*DISTRICT, "impact_pct"])
+    return {
+        "scenarios": lambda: scenarios_figure(insights),
+        "map": lambda: vulnerability_figure(geo, ranking),
+        "curves": lambda: curves_figure(curves, selected),
+    }, selected
+
+
+def render(artifacts, output, requested, section):
+    metrics = read_json(artifacts / "metrics.json")
+    if metrics.get("is_demo") is not False:
+        raise ValueError("Report figures require non-demo model metrics.")
+    plots, selected = {}, []
+    if section in ("all", "model"):
+        log = read_json(artifacts / "filter_log.json")
+        crops = sorted(metrics["per_crop"], key=lambda row: (row["skill"] is None, -(row["skill"] or 0)))
+        plots.update({
+            "funnel": lambda: funnel_figure(log),
+            "per_crop": lambda: skill_figure(crops, "crop", "Hold-out weather skill by crop", tall=True),
+            "ablation": lambda: skill_figure(metrics["ablation"], "set", "Hold-out skill by feature set"),
+        })
+    if section == "climate" or (section == "all" and (artifacts / "insights/insights.json").is_file()):
+        climate, selected = climate_plots(artifacts, requested)
+        plots.update(climate)
     plt.rcParams.update({
         "font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False,
         "axes.spines.right": False, "text.color": INK, "axes.labelcolor": INK,
@@ -172,35 +268,36 @@ def render(artifacts, output, requested):
     })
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as directory:
-        plots = {
-            "scenarios": lambda: scenarios_figure(insights),
-            "map": lambda: vulnerability_figure(geo, ranking),
-            "curves": lambda: curves_figure(curves, selected),
-        }
         try:
             for name, plot in plots.items():
                 fig = plot()
                 fig.savefig(Path(directory) / FIGURE_NAMES[name], dpi=150, facecolor="white")
         finally:
             plt.close("all")
-        for name in FIGURE_NAMES.values():
+        for name in (FIGURE_NAMES[key] for key in plots):
             (Path(directory) / name).replace(output / name)
-    return selected
+    return [FIGURE_NAMES[key] for key in plots], selected
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, default=ROOT / "artifacts")
     parser.add_argument("--output", type=Path, default=ROOT / "figures/out")
+    parser.add_argument("--section", choices=("all", "model", "climate"), default="all")
     parser.add_argument("--curve", action="append", metavar="CROP:FEATURE", help="Repeat twice or three times.")
     args = parser.parse_args()
+    if args.curve and args.section == "model":
+        parser.error("--curve requires the climate figures.")
     try:
-        selected = render(args.artifacts, args.output, args.curve)
+        names, selected = render(args.artifacts, args.output, args.curve, args.section)
     except (OSError, ValueError, KeyError) as error:
-        parser.exit(1, f"Cannot make Chapter 5.2 figures. {error}\n")
-    for name in FIGURE_NAMES.values():
+        parser.exit(1, f"Cannot make report figures. {error}\n")
+    for name in names:
         print(f"Wrote {args.output / name}")
-    print("Response curves: " + ", ".join(f"{crop} / {feature}" for crop, feature in selected))
+    if selected:
+        print("Response curves: " + ", ".join(f"{crop} / {feature}" for crop, feature in selected))
+    elif args.section == "all":
+        print("Climate figures are pending insights/insights.json.")
 
 
 if __name__ == "__main__":
