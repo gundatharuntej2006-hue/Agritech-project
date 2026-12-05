@@ -103,6 +103,12 @@ def test_group_results_are_consistent(A):
     assert sum(r["n"] for r in m["per_season"]) <= m["test"]["rows"]
 
 
+def test_ablation_full_set_equals_headline(A):
+    """The 'identity + weather' ablation row is the chosen model itself, so it must equal the headline."""
+    full = [r for r in A["m"]["ablation"] if r["set"] == "identity_weather"][0]
+    assert math.isclose(full["skill"], A["m"]["test"]["skill"], rel_tol=1e-9)
+
+
 def test_filter_log_never_increases():
     f = json.load(open(ART / "filter_log.json", encoding="utf-8"))
     steps = ["raw", "in_scope", "tonne_crops", "area_prod_present", "area_ge_min", "tails_trimmed",

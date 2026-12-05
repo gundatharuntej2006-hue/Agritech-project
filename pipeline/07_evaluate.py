@@ -44,10 +44,11 @@ def groups_skill(col):
 
 per_crop, per_season = groups_skill("crop"), groups_skill("season")
 
-# ---- ablation: same learner, different feature sets
+# ---- ablation: same learner and shrink, chosen model's features split into identity and weather parts
+W = [f for f in feats if f not in ID_CODES]
 ablation = []
-for set_name, fs in {"identity_only": ID_CODES, "weather_only": FV2,
-                     "identity_weather": ID_CODES + FV2}.items():
+for set_name, fs in {"identity_only": [f for f in feats if f in ID_CODES], "weather_only": W,
+                     "identity_weather": feats}.items():
     m, med = fit(NAME, fs, train, shrink=K)
     d = predict(m, med, fs, test)
     ablation.append({"set": set_name, "mae": float(d.err_model.mean()),
