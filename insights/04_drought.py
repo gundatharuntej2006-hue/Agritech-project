@@ -1,7 +1,6 @@
 """Evaluate Kharif drought-year skill using leave-one-year-out predictions."""
 
 import sys
-from math import log
 from pathlib import Path
 
 import pandas as pd
@@ -14,7 +13,7 @@ from insights.common import ARTIFACTS, finite_number, write_json
 
 DROUGHT_YEARS = (2002, 2009, 2014, 2015)
 LOYO_YEARS = (2002, 2020)
-SHORTFALL_LOG_RATIO = log(0.8)
+SHORTFALL_LOG_RATIO = -0.223  # Rounded ln(0.8), shared with the Role B audit.
 
 
 def drought_results(predictions, skill, boot_skill):

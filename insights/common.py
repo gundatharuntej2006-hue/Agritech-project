@@ -36,3 +36,10 @@ def write_json(path, payload):
 
 def finite_number(value):
     return float(value) if value is not None and isfinite(value) else None
+
+
+def reliable_crops(metrics):
+    return {
+        item["crop"] for item in metrics["per_crop"]
+        if item["ci"][0] is not None and item["ci"][0] > 0
+    }

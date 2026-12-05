@@ -10,7 +10,7 @@ import pandas as pd
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from insights.common import ARTIFACTS, BASELINE_YEARS, SCENARIOS, read_json, write_artifact
+from insights.common import ARTIFACTS, BASELINE_YEARS, SCENARIOS, read_json, reliable_crops, write_artifact
 
 
 SERIES = ["state", "district", "crop", "season"]
@@ -93,10 +93,7 @@ def scenario_impacts(panel, model_bundle, metadata, metrics, weather, scenarios)
         return rows, predictions, outside
 
     _, observed, _ = predict("base")
-    reliable_crops = {
-        item["crop"] for item in metrics["per_crop"]
-        if item["ci"][0] is not None and item["ci"][0] > 0
-    }
+    eligible_crops = reliable_crops(metrics)
     outputs = []
     for name in scenarios:
         rows, predictions, outside = predict(name)
@@ -112,7 +109,7 @@ def scenario_impacts(panel, model_bundle, metadata, metrics, weather, scenarios)
             area_ha=("area_ha", "mean"),
         )
         grouped.insert(len(SERIES), "scenario", name)
-        grouped["reliable"] = grouped["crop"].isin(reliable_crops)
+        grouped["reliable"] = grouped["crop"].isin(eligible_crops)
         outputs.append(grouped)
     return pd.concat(outputs, ignore_index=True)
 

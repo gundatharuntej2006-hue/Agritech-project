@@ -142,7 +142,7 @@ def test_five_scripts_exchange_compatible_artefacts(tmp_path, scenario_inputs, m
     assert result["top_vulnerable"][0]["main_crop"] == "Rice"
     assert result["drought"]["skill_drought"] == pytest.approx(0.5)
     assert result["drought"]["shortfall_hit_rate"] == 1.0
-    assert result["curves"] == {"crops": ["Rice", "Maize"], "features": ["t_max"]}
+    assert result["curves"] == {"crops": ["Rice"], "features": ["t_max"]}
 
 
 def test_recomputed_baseline_features_match_training_panel():

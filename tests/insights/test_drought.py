@@ -20,6 +20,7 @@ def test_drought_uses_kharif_loyo_and_bootstraps_by_year(tmp_path, monkeypatch):
         ("Kharif", 2014, "Rice", -0.1, 0.1, 0.2, 0.4),
         ("Kharif", 2015, "Rice", -0.1, 0.1, 0.2, 0.4),
         ("Kharif", 2012, "Wheat", -0.223, -0.01, 0.3, 0.4),
+        ("Kharif", 2012, "Wheat", -0.2229, -0.01, 0.3, 0.4),
         ("Kharif", 2020, "Wheat", -0.5, -0.01, 0.3, 0.4),
         ("Rabi", 2009, "Wheat", -0.9, -0.4, 0.4, 0.4),
         ("Kharif", 2001, "Rice", -0.9, -0.4, 0.4, 0.4),
@@ -48,8 +49,8 @@ def test_drought_uses_kharif_loyo_and_bootstraps_by_year(tmp_path, monkeypatch):
     assert result["skill_drought"] == pytest.approx(0.5)
     assert result["skill_normal"] == pytest.approx(0.25)
     assert result["ci_drought"] == result["ci_normal"] == [0.05, 0.65]
-    assert result["shortfall_rows"] == 3
-    assert result["shortfall_hit_rate"] == pytest.approx(2 / 3)
+    assert result["shortfall_rows"] == 4
+    assert result["shortfall_hit_rate"] == pytest.approx(3 / 4)
     assert result["per_crop"][0] == {"crop": "Rice", "n": 100, "skill": pytest.approx(0.5)}
     assert [row["year"] for row in result["per_year"]] == [2002, 2009, 2012, 2014, 2015, 2020]
 

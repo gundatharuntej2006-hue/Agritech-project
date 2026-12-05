@@ -10,7 +10,7 @@ import pandas as pd
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from insights.common import ARTIFACTS, write_json
+from insights.common import ARTIFACTS, read_json, reliable_crops, write_json
 
 
 WEATHER_FEATURES = ("t_max", "edd30", "p_tot", "d_max", "n_heat", "wb")
@@ -49,6 +49,8 @@ def response_curves(panel, model_bundle):
 
 def run(artifacts):
     panel = pd.read_parquet(artifacts / "panel_ui.parquet")
+    eligible_crops = reliable_crops(read_json(artifacts / "metrics.json"))
+    panel = panel.loc[panel["crop"].isin(eligible_crops)]
     bundle = joblib.load(artifacts / "model.joblib")
     output = artifacts / "insights" / "response_curves.json"
     write_json(output, response_curves(panel, bundle))
