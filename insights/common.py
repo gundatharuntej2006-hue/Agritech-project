@@ -26,3 +26,8 @@ def write_artifact(path, write):
         temporary = Path(directory) / path.name
         write(temporary)
         temporary.replace(path)
+
+
+def write_json(path, payload):
+    content = json.dumps(payload, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+    write_artifact(path, lambda temporary: temporary.write_text(content, encoding="utf-8"))
