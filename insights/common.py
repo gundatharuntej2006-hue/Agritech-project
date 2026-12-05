@@ -1,4 +1,5 @@
 import json
+from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -31,3 +32,7 @@ def write_artifact(path, write):
 def write_json(path, payload):
     content = json.dumps(payload, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
     write_artifact(path, lambda temporary: temporary.write_text(content, encoding="utf-8"))
+
+
+def finite_number(value):
+    return float(value) if value is not None and isfinite(value) else None
