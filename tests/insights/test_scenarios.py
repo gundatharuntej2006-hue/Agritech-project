@@ -149,18 +149,11 @@ def test_recomputed_baseline_features_match_training_panel():
     if not (ARTIFACTS / "panel_ui.parquet").is_file():
         pytest.skip("Role A's panel artefact is unavailable")
 
-    from core.features import departures_df, season_features
-    from core.seasons import window
-
     panel = pd.read_parquet(ARTIFACTS / "panel_ui.parquet")
     observed = panel.loc[panel["crop_year"].between(*BASELINE_YEARS)].iloc[:1]
-    weather = scenarios.seasonal_weather(
-        observed,
-        lambda point_id: pd.read_parquet(ARTIFACTS / "daily" / f"{point_id}.parquet"),
-        window,
-        season_features,
-        {"base": (0, 0)},
-    )
-    recomputed = departures_df(weather, pd.read_parquet(ARTIFACTS / "normals.parquet"))
-    for name in ("t_mean", "p_tot", "gdd", "edd30", "p_anom", "t_anom"):
+    names = ["t_mean", "p_tot", "gdd", "edd30", "p_anom", "t_anom"]
+    if (ARTIFACTS / "imd_normals.parquet").is_file():
+        names.extend(["imd_p_tot", "imd_tmax", "imd_p_m1_anom", "imd_tx_m1_anom"])
+    recomputed = scenarios.recompute_weather(ARTIFACTS, observed, names, {"base": (0, 0)})
+    for name in names:
         assert np.isclose(recomputed[name].iloc[0], observed[name].iloc[0], equal_nan=True), name
