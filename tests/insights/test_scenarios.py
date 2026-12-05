@@ -84,7 +84,16 @@ def scenario_inputs(tmp_path, monkeypatch):
     return observations
 
 
-def test_scenarios_from_parquet(tmp_path, scenario_inputs):
+@pytest.mark.parametrize("metadata_format", ["mapping", "exported_list"])
+def test_scenarios_from_parquet(tmp_path, scenario_inputs, metadata_format):
+    if metadata_format == "exported_list":
+        metadata_path = tmp_path / "feature_meta.json"
+        metadata = read_json(metadata_path)
+        metadata_path.write_text(json.dumps([
+            {"name": name, "unit": "test", "group": "weather", "description": name, **bounds}
+            for name, bounds in metadata.items()
+        ]), encoding="utf-8")
+
     output = scenarios.run(tmp_path, scenarios={**SCENARIOS, "zero": (0, 0)})
     impacts = pd.read_parquet(output).set_index(["crop", "scenario"])
     assert set(impacts.index.get_level_values("scenario")) == {*SCENARIOS, "zero"}

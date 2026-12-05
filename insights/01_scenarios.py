@@ -53,6 +53,8 @@ def scenario_impacts(panel, model_bundle, metadata, metrics, weather, scenarios)
     model = model_bundle["model"]
     identities = [column for column in panel if column.endswith("_code")]
     keys = [*SERIES, "crop_year", "point_id", "area_ha", *identities]
+    if isinstance(metadata, list):
+        metadata = {feature["name"]: feature for feature in metadata}
     limits = {name: metadata[name] for name in features if name in metadata}
 
     def predict(name):
