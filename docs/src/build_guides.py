@@ -301,7 +301,7 @@ measure - with uncertainty - how much weather improves on the trend-only estimat
 <li>metrics.json is complete, and every headline number has a 95% confidence interval.</li>
 <li>Core unit tests pass (Section A.11); loyo_predictions.parquet and daily/ are delivered to Role C.</li>
 </ul>
-{box("<b>Status (5 December 2026):</b> all scripts below exist in the repository and the 9 core tests pass. Steps A1-A2 have been run on the real data (216,326 cleaned records; 654 districts matched; 2,658 records, 1.2%, dropped as unmatched). The weather download (A3) is in progress. Every listing in Part A is the actual file from the repository.", "green")}
+{box("<b>Status (6 December 2026): Role A pipeline complete.</b> Model v3.0.0 (Random Forest, crop/place codes + NASA POWER + IMD gridded rain and temperature + monthly timing features, predictions shrunk x0.5, trend = 0.3 Theil-Sen + 0.7 mean of last 3 years). Code: branch <code>atul</code>, tag <code>artifacts-v1</code>; artefacts zip on the shared Drive. Hold-out 2016-2020: skill +0.56% [0.33, 0.77]; leave-one-year-out +1.68% [1.17, 2.23]; 16 of 36 crops with CI above zero (incl. rice, maize, groundnut). v1 and v2 results are kept for the report. All listings in Part A are the actual repository files.", "green")}
 
 <h2>A.1 Step A1 - Crop data</h2>
 <ol>
@@ -798,7 +798,9 @@ PART_E = f"""
 py pipeline/01_load_crops.py
 py pipeline/02_geo_match.py          # then review data/interim/district_match_report.csv
 py pipeline/03_fetch_power.py        # about 45 min; safe to re-run
+py pipeline/03b_imd_district.py      # IMD grids -> district-area daily rain, Tmax, Tmin
 py pipeline/04_season_features.py
+py pipeline/04b_imd_features.py      # IMD season + monthly timing features
 py pipeline/05_build_panel.py
 py pipeline/06_train.py
 py pipeline/07_evaluate.py           # includes LOYO; the slowest step

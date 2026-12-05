@@ -4,7 +4,7 @@ from pathlib import Path
 import joblib, numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.seasons import window
-from core.features import season_features, departures_df
+from core.features import season_features, departures_df, imd_features, imd_departures
 
 ART = Path("artifacts"); OUT = ART / "insights"; OUT.mkdir(exist_ok=True)
 SCEN = {"base": (0, 0), "T+1": (1, 0), "T+2": (2, 0), "P-20": (0, -20), "P+20": (0, 20), "T+2,P-20": (2, -20)}
@@ -14,6 +14,7 @@ b = joblib.load(ART / "model.joblib"); feats = b["features"]; med = pd.Series(b[
 panel = pd.read_parquet(ART / "panel_ui.parquet")
 panel = panel[panel.crop_year.isin(YEARS)]
 normals = pd.read_parquet(ART / "normals.parquet")
+imd_normals = pd.read_parquet(ART / "imd_normals.parquet")
 meta = json.load(open(ART / "feature_meta.json", encoding="utf-8"))
 m = json.load(open(ART / "metrics.json", encoding="utf-8"))
 reliable = {r["crop"] for r in m["per_crop"] if r["ci"][0] > 0}
@@ -28,11 +29,13 @@ for pid, g in keys.groupby("point_id"):
         w0 = daily.loc[s:e]
         for name, (dt, dp) in SCEN.items():
             w = w0.copy()
-            w[["T2M", "T2M_MAX", "T2M_MIN"]] += dt
-            w["PRECTOTCORR"] *= 1 + dp / 100
+            w[["T2M", "T2M_MAX", "T2M_MIN", "IMD_tmax", "IMD_tmin"]] += dt   # shift NASA and IMD alike
+            w[["PRECTOTCORR", "IMD_rain"]] *= 1 + dp / 100
+            imd_w = w[["IMD_rain", "IMD_tmax", "IMD_tmin"]].rename(columns=lambda c: c[4:].lower())
             rows.append({"point_id": pid, "season": r.season, "crop_year": r.crop_year,
-                         "scenario": name, **season_features(w, r.lat)})
+                         "scenario": name, **season_features(w, r.lat), **imd_features(imd_w)})
 wx = departures_df(pd.DataFrame(rows), normals)   # same normals and formulas as training
+wx = imd_departures(wx, imd_normals)
 
 ids = ["state", "district", "crop", "season", "crop_year", "point_id", "area_ha"] + \
       [c for c in panel if c.endswith("_code")]

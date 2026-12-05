@@ -4,7 +4,7 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from core.seasons import window
-from core.features import season_features, add_departures
+from core.features import season_features, add_departures, imd_features, imd_departures
 from .state import S, ART, require_model
 
 router = APIRouter()
@@ -28,10 +28,14 @@ def simulate(q: SimIn):
     daily = pd.read_parquet(ART / "daily" / f"{int(r.point_id)}.parquet")
     s, e = window(q.season, q.year)
     w = daily.loc[s:e].copy()
-    for c in ("T2M", "T2M_MAX", "T2M_MIN"):
+    for c in ("T2M", "T2M_MAX", "T2M_MIN", "IMD_tmax", "IMD_tmin"):   # shift NASA and IMD alike
         w[c] += q.temp_delta_c
-    w["PRECTOTCORR"] *= 1 + q.rain_delta_pct / 100
+    for c in ("PRECTOTCORR", "IMD_rain"):
+        w[c] *= 1 + q.rain_delta_pct / 100
     f = add_departures(season_features(w, r.lat), S["normals"], r.point_id, q.season)
+    imd_w = w[["IMD_rain", "IMD_tmax", "IMD_tmin"]].rename(columns=lambda c: c[4:].lower())
+    fi = pd.DataFrame([{"point_id": r.point_id, "season": q.season, **imd_features(imd_w)}])
+    f.update(imd_departures(fi, S["imd_normals"]).iloc[0].to_dict())
     b = S["bundle"]
     X = pd.DataFrame([{k: (r[k] if k.endswith("_code") else f.get(k)) for k in b["features"]}])
     a_hat = float(b["model"].predict(X.fillna(pd.Series(b["medians"])))[0])
