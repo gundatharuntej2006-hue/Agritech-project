@@ -1,12 +1,16 @@
 # pipeline/03b_imd_district.py -- A3b: IMD gridded rain (0.25 deg) and Tmax/Tmin (1 deg) averaged over each district
 # Rain: mean of all grid cells whose centre lies inside the district polygon (nearest land cell if none).
 # Temperature: inverse-distance mean of land cells within 0.75 deg of the polygon (nearest cell if none).
+import sys
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core.imd import read_grid
 
 cfg = yaml.safe_load(open("config/config.yaml"))
 Y0, Y1 = cfg["years"]["start"], cfg["years"]["end"] + 1      # +1: Rabi/Winter windows reach into Y+1
@@ -16,11 +20,7 @@ R_LAT, R_LON = 6.5 + 0.25 * np.arange(129), 66.5 + 0.25 * np.arange(135)
 T_LAT, T_LON = 7.5 + np.arange(31), 67.5 + np.arange(31)
 
 
-def read(path, ny, nx, missing):
-    """IMD binary: float32, (day, lat, lon). Missing: rain -999 ("low"), temperature 99.9 ("high")."""
-    a = np.fromfile(path, "<f4").reshape(-1, ny, nx).astype(float)
-    a[(a <= -998) if missing == "low" else (a >= 99)] = np.nan
-    return a
+read = read_grid
 
 
 g = gpd.read_file("data/raw/gadm41_IND_2.shp")[["NAME_1", "NAME_2", "geometry"]]
