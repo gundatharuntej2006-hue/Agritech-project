@@ -198,5 +198,173 @@
     "description": "Soil-wetness departure from the training-era normal",
     "min": -0.20266941864465082,
     "max": 0.2763261093911249
+  },
+  {
+    "name": "imd_p_tot",
+    "unit": "mm",
+    "group": "imd",
+    "description": "IMD gridded rainfall, district-area mean, season total",
+    "min": 0.0,
+    "max": 12233.754152831933
+  },
+  {
+    "name": "imd_n_rain",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD rainy days (>= 2.5 mm)",
+    "min": 0.0,
+    "max": 206.0
+  },
+  {
+    "name": "imd_n_heavy",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD heavy-rain days (>= 64.5 mm)",
+    "min": 0.0,
+    "max": 53.0
+  },
+  {
+    "name": "imd_d_max",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD longest dry spell (< 2.5 mm)",
+    "min": 3.0,
+    "max": 366.0
+  },
+  {
+    "name": "imd_cv_p",
+    "unit": "-",
+    "group": "imd",
+    "description": "IMD coefficient of variation of monthly rainfall",
+    "min": 0.0,
+    "max": 3.102901052874813
+  },
+  {
+    "name": "imd_tmax",
+    "unit": "°C",
+    "group": "imd",
+    "description": "IMD gridded mean daily maximum temperature",
+    "min": 13.47588666413129,
+    "max": 40.93915909423392
+  },
+  {
+    "name": "imd_tmin",
+    "unit": "°C",
+    "group": "imd",
+    "description": "IMD gridded mean daily minimum temperature",
+    "min": 1.6838203467241228,
+    "max": 26.485296026436068
+  },
+  {
+    "name": "imd_edd30",
+    "unit": "°C·day",
+    "group": "imd",
+    "description": "IMD extreme degree days above 30 °C",
+    "min": 0.0,
+    "max": 824.95573635585
+  },
+  {
+    "name": "imd_n_heat",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD days with Tmax > 35 °C",
+    "min": 0.0,
+    "max": 211.0
+  },
+  {
+    "name": "imd_p_anom",
+    "unit": "%",
+    "group": "imd",
+    "description": "IMD rainfall departure from the training-era normal",
+    "min": -100.00000000000001,
+    "max": 1208.3423067368767
+  },
+  {
+    "name": "imd_tx_anom",
+    "unit": "°C",
+    "group": "imd",
+    "description": "IMD Tmax departure from the training-era normal",
+    "min": -1.8752722268416626,
+    "max": 2.8754413912488275
+  },
+  {
+    "name": "imd_p_m1_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 1 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.9678152317844217,
+    "max": 10.960136032383058
+  },
+  {
+    "name": "imd_p_m2_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 2 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.9664600350233316,
+    "max": 10.960136032383058
+  },
+  {
+    "name": "imd_p_m3_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 3 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.9656917405482273,
+    "max": 10.960136032383058
+  },
+  {
+    "name": "imd_p_m4_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 4 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.9724903008509426,
+    "max": 10.758412385689342
+  },
+  {
+    "name": "imd_p_m5_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 5 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.9417495803359591,
+    "max": 7.410517848184441
+  },
+  {
+    "name": "imd_tx_m1_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 1 of season: Tmax departure from normal",
+    "min": -5.033585258046472,
+    "max": 4.077642991225574
+  },
+  {
+    "name": "imd_tx_m2_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 2 of season: Tmax departure from normal",
+    "min": -2.9314543189374973,
+    "max": 4.453127798370154
+  },
+  {
+    "name": "imd_tx_m3_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 3 of season: Tmax departure from normal",
+    "min": -4.399418787822391,
+    "max": 3.3320479520184634
+  },
+  {
+    "name": "imd_tx_m4_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 4 of season: Tmax departure from normal",
+    "min": -4.9214065643102884,
+    "max": 5.322182034266458
+  },
+  {
+    "name": "imd_tx_m5_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 5 of season: Tmax departure from normal",
+    "min": -2.9918090863398383,
+    "max": 4.129063349004085
   }
 ]
