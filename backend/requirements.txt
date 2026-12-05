@@ -1,0 +1,11 @@
+# API runtime (Docker image). numpy/pandas/scipy/scikit-learn/pyarrow/joblib are EXACTLY the
+# versions Role A trained model v3 with (Python 3.13.2) - model.joblib may not load otherwise.
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+numpy==2.2.6
+pandas==3.0.3
+pyarrow==24.0.0
+scipy==1.17.1
+scikit-learn==1.9.0
+joblib==1.5.3

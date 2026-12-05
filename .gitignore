@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# raw downloads are re-created by pipeline/01-03 (guide 3.2)
+data/
+# frontend (Role D)
+frontend/node_modules/
+frontend/dist/
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+report/build/
+slides/build/

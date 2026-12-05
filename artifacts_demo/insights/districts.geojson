@@ -1,0 +1,120 @@
+{
+  "type": "FeatureCollection",
+  "is_demo": true,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.78,
+              12.4
+            ],
+            [
+              77.02000000000001,
+              12.4
+            ],
+            [
+              77.02000000000001,
+              12.639999999999999
+            ],
+            [
+              76.78,
+              12.639999999999999
+            ],
+            [
+              76.78,
+              12.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "state": "Karnataka",
+        "district": "Mandya",
+        "point_id": 0,
+        "impact_pct": -30.91586802801625,
+        "rank": 1,
+        "skill": 0.32953427473049857
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.52,
+              12.180000000000001
+            ],
+            [
+              76.76,
+              12.180000000000001
+            ],
+            [
+              76.76,
+              12.42
+            ],
+            [
+              76.52,
+              12.42
+            ],
+            [
+              76.52,
+              12.180000000000001
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "state": "Karnataka",
+        "district": "Mysuru",
+        "point_id": 1,
+        "impact_pct": -26.9030848248028,
+        "rank": 2,
+        "skill": 0.16030187994515188
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.74,
+              18.4
+            ],
+            [
+              73.98,
+              18.4
+            ],
+            [
+              73.98,
+              18.64
+            ],
+            [
+              73.74,
+              18.64
+            ],
+            [
+              73.74,
+              18.4
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "state": "Maharashtra",
+        "district": "Pune",
+        "point_id": 2,
+        "impact_pct": -19.550802385933977,
+        "rank": 3,
+        "skill": 0.4014876987342697
+      }
+    }
+  ]
+}

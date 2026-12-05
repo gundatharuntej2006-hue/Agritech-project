@@ -1,0 +1,370 @@
+[
+  {
+    "name": "t_mean",
+    "unit": "°C",
+    "group": "thermal",
+    "description": "Mean daily temperature",
+    "min": 21.90631059912956,
+    "max": 27.398252642182925
+  },
+  {
+    "name": "t_max",
+    "unit": "°C",
+    "group": "thermal",
+    "description": "Mean daily maximum temperature",
+    "min": 27.81487976515409,
+    "max": 31.837116140763946
+  },
+  {
+    "name": "t_min",
+    "unit": "°C",
+    "group": "thermal",
+    "description": "Mean daily minimum temperature",
+    "min": 16.02992780821457,
+    "max": 22.996981570644284
+  },
+  {
+    "name": "t_p95_max",
+    "unit": "°C",
+    "group": "thermal",
+    "description": "95th percentile of daily maximum (hottest days)",
+    "min": 30.677209620513345,
+    "max": 34.38086433899375
+  },
+  {
+    "name": "dtr",
+    "unit": "°C",
+    "group": "thermal",
+    "description": "Mean day-night temperature range",
+    "min": 8.613508519493411,
+    "max": 12.156373959927139
+  },
+  {
+    "name": "p_tot",
+    "unit": "mm",
+    "group": "water",
+    "description": "Total rainfall",
+    "min": 18.220535527622097,
+    "max": 1504.7676219636714
+  },
+  {
+    "name": "n_rain",
+    "unit": "days",
+    "group": "water",
+    "description": "Rainy days (>= 1 mm)",
+    "min": 5.0,
+    "max": 83.0
+  },
+  {
+    "name": "n_heavy",
+    "unit": "days",
+    "group": "water",
+    "description": "Heavy-rain days (>= 50 mm)",
+    "min": 0.0,
+    "max": 7.0
+  },
+  {
+    "name": "d_max",
+    "unit": "days",
+    "group": "water",
+    "description": "Longest dry spell (< 1 mm)",
+    "min": 5.0,
+    "max": 110.0
+  },
+  {
+    "name": "cv_p",
+    "unit": "-",
+    "group": "water",
+    "description": "Coefficient of variation of monthly rainfall",
+    "min": 0.14464216725233187,
+    "max": 1.9985902638239197
+  },
+  {
+    "name": "gdd",
+    "unit": "°C·day",
+    "group": "thermal_time",
+    "description": "Growing degree days, 10-30 °C",
+    "min": 1809.7592110676935,
+    "max": 2656.5863250909133
+  },
+  {
+    "name": "n_heat",
+    "unit": "days",
+    "group": "thermal_time",
+    "description": "Days with Tmax > 35 °C",
+    "min": 0.0,
+    "max": 6.0
+  },
+  {
+    "name": "n_cold",
+    "unit": "days",
+    "group": "thermal_time",
+    "description": "Nights with Tmin < 10 °C",
+    "min": 0.0,
+    "max": 0.0
+  },
+  {
+    "name": "p_anom",
+    "unit": "%",
+    "group": "departures",
+    "description": "Rainfall departure from the training-era normal",
+    "min": -84.02304041093008,
+    "max": 144.46822581496224
+  },
+  {
+    "name": "t_anom",
+    "unit": "°C",
+    "group": "departures",
+    "description": "Temperature departure from the training-era normal",
+    "min": -1.8475766565557734,
+    "max": 1.2291588774317326
+  },
+  {
+    "name": "gdd_anom",
+    "unit": "%",
+    "group": "departures",
+    "description": "GDD departure from the training-era normal",
+    "min": -11.39431441745946,
+    "max": 7.565608550454099
+  },
+  {
+    "name": "rh",
+    "unit": "%",
+    "group": "atmosphere",
+    "description": "Mean relative humidity at 2 m",
+    "min": 54.158976951239154,
+    "max": 75.84866679157682
+  },
+  {
+    "name": "ws",
+    "unit": "m/s",
+    "group": "atmosphere",
+    "description": "Mean wind speed at 2 m",
+    "min": 2.1257394124204425,
+    "max": 3.066355217452391
+  },
+  {
+    "name": "srad",
+    "unit": "MJ/m²/day",
+    "group": "atmosphere",
+    "description": "Mean all-sky surface solar radiation",
+    "min": 16.754921664632548,
+    "max": 21.330354762651726
+  },
+  {
+    "name": "edd30",
+    "unit": "°C·day",
+    "group": "extensions",
+    "description": "Extreme degree days above 30 °C (single sine)",
+    "min": 2.307246096555915,
+    "max": 80.15751086730197
+  },
+  {
+    "name": "et0",
+    "unit": "mm",
+    "group": "extensions",
+    "description": "FAO-56 reference evapotranspiration, season total",
+    "min": 594.7793244697258,
+    "max": 761.9687075245903
+  },
+  {
+    "name": "wb",
+    "unit": "mm",
+    "group": "extensions",
+    "description": "Water balance: rainfall minus ET0",
+    "min": -729.2983728664697,
+    "max": 902.2531274259234
+  },
+  {
+    "name": "wb_anom",
+    "unit": "mm",
+    "group": "extensions",
+    "description": "Water-balance departure from the training-era normal",
+    "min": -455.1308710978028,
+    "max": 818.1949921173841
+  },
+  {
+    "name": "gwet",
+    "unit": "0-1",
+    "group": "extensions",
+    "description": "Root-zone soil wetness",
+    "min": 0.35814044941232015,
+    "max": 0.7328956458883197
+  },
+  {
+    "name": "gwet_anom",
+    "unit": "0-1",
+    "group": "extensions",
+    "description": "Soil-wetness departure from the training-era normal",
+    "min": -0.11607094247160582,
+    "max": 0.20430967590013283
+  },
+  {
+    "name": "imd_p_tot",
+    "unit": "mm",
+    "group": "imd",
+    "description": "IMD gridded rainfall, district-area mean, season total",
+    "min": 18.87982725382792,
+    "max": 1649.2129537726705
+  },
+  {
+    "name": "imd_n_rain",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD rainy days (>= 2.5 mm)",
+    "min": 4.0,
+    "max": 71.0
+  },
+  {
+    "name": "imd_n_heavy",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD heavy-rain days (>= 64.5 mm)",
+    "min": 0.0,
+    "max": 6.0
+  },
+  {
+    "name": "imd_d_max",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD longest dry spell (< 2.5 mm)",
+    "min": 6.0,
+    "max": 119.0
+  },
+  {
+    "name": "imd_cv_p",
+    "unit": "-",
+    "group": "imd",
+    "description": "IMD coefficient of variation of monthly rainfall",
+    "min": 0.09785809296140921,
+    "max": 1.9868761701458155
+  },
+  {
+    "name": "imd_tmax",
+    "unit": "°C",
+    "group": "imd",
+    "description": "IMD gridded mean daily maximum temperature",
+    "min": 28.449930848639337,
+    "max": 32.50000302569101
+  },
+  {
+    "name": "imd_tmin",
+    "unit": "°C",
+    "group": "imd",
+    "description": "IMD gridded mean daily minimum temperature",
+    "min": 15.590019904715211,
+    "max": 22.5055117833198
+  },
+  {
+    "name": "imd_edd30",
+    "unit": "°C·day",
+    "group": "imd",
+    "description": "IMD extreme degree days above 30 °C",
+    "min": 6.225128184593038,
+    "max": 106.75352986421258
+  },
+  {
+    "name": "imd_n_heat",
+    "unit": "days",
+    "group": "imd",
+    "description": "IMD days with Tmax > 35 °C",
+    "min": 0.0,
+    "max": 20.0
+  },
+  {
+    "name": "imd_p_anom",
+    "unit": "%",
+    "group": "imd",
+    "description": "IMD rainfall departure from the training-era normal",
+    "min": -83.45997750981105,
+    "max": 126.87030453427498
+  },
+  {
+    "name": "imd_tx_anom",
+    "unit": "°C",
+    "group": "imd",
+    "description": "IMD Tmax departure from the training-era normal",
+    "min": -1.8390348817531468,
+    "max": 1.3296773377215416
+  },
+  {
+    "name": "imd_p_m1_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 1 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.7703351945154685,
+    "max": 1.6408182244054426
+  },
+  {
+    "name": "imd_p_m2_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 2 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.7548928569485627,
+    "max": 2.31718198251833
+  },
+  {
+    "name": "imd_p_m3_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 3 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.7260934184296381,
+    "max": 3.0548099734184864
+  },
+  {
+    "name": "imd_p_m4_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 4 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.6716378208843444,
+    "max": 2.2202738223829006
+  },
+  {
+    "name": "imd_p_m5_anom",
+    "unit": "-",
+    "group": "timing",
+    "description": "Month 5 of season: rainfall departure / (normal + 10 mm)",
+    "min": -0.8544500429484386,
+    "max": 2.5315597928477955
+  },
+  {
+    "name": "imd_tx_m1_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 1 of season: Tmax departure from normal",
+    "min": -2.0791358376839284,
+    "max": 1.441767433469657
+  },
+  {
+    "name": "imd_tx_m2_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 2 of season: Tmax departure from normal",
+    "min": -1.8217240290149945,
+    "max": 1.5383224377947826
+  },
+  {
+    "name": "imd_tx_m3_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 3 of season: Tmax departure from normal",
+    "min": -2.1097191158164925,
+    "max": 1.4555873186517836
+  },
+  {
+    "name": "imd_tx_m4_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 4 of season: Tmax departure from normal",
+    "min": -1.9111404852893692,
+    "max": 1.543966391738575
+  },
+  {
+    "name": "imd_tx_m5_anom",
+    "unit": "°C",
+    "group": "timing",
+    "description": "Month 5 of season: Tmax departure from normal",
+    "min": -2.200516313024952,
+    "max": 1.3374877645498877
+  }
+]

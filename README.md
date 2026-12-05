@@ -1,1 +1,97 @@
-# Agritech-project
+# Agritech-project - Weather Impact Analysis for Agriculture
+
+BAIP508 Environmental Science Project, Dept of AI & ML, BMSIT&M - batch 5A/A10 (guide: Prof. Niranjanamurthy M.).
+Follows **Build Guide v2.1 (four roles)**.
+
+| Role | Member | Owns | Branch |
+|---|---|---|---|
+| A - Data & ML | Atul Dhull | `config/ data/ core/ pipeline/ notebooks/ artifacts/` (except insights) | `atul` |
+| B - Platform & Docs | Tharun Tej | `backend/ tests/backend/ scripts/ report/ slides/` (assembly), Docker, CI | `tharun` |
+| C - Climate insights | Ritika Girish Kulkarni | `insights/ artifacts/insights/ tests/insights/` | `ritika` |
+| D - Frontend & figures | Kunal | `frontend/ figures/ tests/frontend/ artifacts/insights/districts.geojson` | `kunal` |
+
+> **Rule for the whole project:** no number goes into the report, slides or UI unless the pipeline
+> produced it and it is stored in `artifacts/metrics.json` or `artifacts/insights/insights.json`.
+
+## Setup (Windows PowerShell, from the repo root)
+
+```powershell
+py -3.13 -m venv .venv; .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Versions are pinned to Role A's training environment for model v3 (Python 3.13.2, scikit-learn
+1.9.0, pandas 3.0.3, numpy 2.2.6) - `model.joblib` must be loaded with the same scikit-learn.
+`core/` is an exact copy of Role A's `core/` from the `atul` branch (model v3); Role B never edits it.
+
+## Demo fixtures (step B3) - so nobody is blocked
+
+`artifacts_demo/` holds the full contract with **synthetic** values (2 states, 3 districts, 3 crops):
+every Role A file (section 4.1, model v3: incl. `imd_normals.parquet`, `IMD_*` daily columns, IMD + timing features) and `artifacts_demo/insights/` with every Role C file plus a
+3-district `districts.geojson` (section 4.2). `metrics.json` and `insights.json` carry `"is_demo": true`.
+**Never copy a number from it into the report.** Regenerate with:
+
+```powershell
+py scripts/make_demo_artifacts.py          # ~1-2 min -> artifacts_demo/
+```
+
+- Role C: copy `artifacts_demo\*` into `artifacts\` (or point your scripts at it) to run `insights/01-05`.
+- Role D: run the demo API (below) and build every page against it.
+
+## Run the API (step B2)
+
+```powershell
+.\scripts\run_dev.ps1        # API on :8000 (artifacts/ if present, else artifacts_demo/), UI on :5173 if frontend/ exists
+# or by hand:
+$env:ARTIFACT_DIR="artifacts_demo"; py -m uvicorn backend.app.main:app --reload   # http://localhost:8000/docs
+```
+
+API contract (18 endpoints, model states, pending insights): [docs/api_contract.md](docs/api_contract.md).
+After Role A or C delivers new files: `POST /api/model/reload` (or restart).
+
+## Tests, audit, CI (steps B5-B6)
+
+```powershell
+py -m pytest                         # core + backend + insights tests
+py scripts/audit.py                  # audits artifacts/ - must print only PASS before any report version
+py scripts/audit.py artifacts_demo   # on the demo: exactly 2 FAILs ("not demo") - intended
+.\scripts\run_all.ps1                # pytest + Role D's vitest + audit + report build
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs pytest, the audit on the demo, and Role D's vitest on every pull request.
+
+## Report, slides and viva (step B8)
+
+Every role writes its chapters as Markdown in `report/chapters/` (who writes what: [report/README.md](report/README.md)).
+Results are **placeholders** such as `{{metrics:test.skill:pct}}`; `scripts/build_report.py` fills them from the
+audited artefacts, appends a number-trace table, and refuses demo data, a failing audit/tests or an unknown key.
+
+```powershell
+py scripts/build_report.py artifacts_demo --demo --skip-tests   # layout preview -> report/build/report_DEMO.md
+py scripts/build_report.py --final                             # submission -> report/build/report.md
+py scripts/build_report.py --slides                            # slides/deck.md -> slides/build/deck.md
+```
+
+Viva notes for Role B: [report/viva_role_b.md](report/viva_role_b.md).
+
+## Docker (step B7)
+
+```powershell
+$env:ARTIFACTS="./artifacts_demo"; docker compose up --build api   # API only, demo data
+docker compose up --build                                          # API + UI on real artifacts/ (needs Role D's frontend/)
+```
+
+## Full run (guide E.1)
+
+```powershell
+py pipeline/01_load_crops.py ... py pipeline/08_export.py   # Role A -> tag artifacts-v1
+py insights/01_scenarios.py ... py insights/05_summary.py   # Role C -> tag insights-v1
+py figures/make_map_data.py; py figures/make_figures.py     # Role D
+py -m pytest; py scripts/audit.py                           # Role B: only PASS lines
+docker compose up --build
+```
+
+## Working rules (guide 2.1)
+
+Each role works on its own branch; every pull request is reviewed by a member of another role.
+Role B never edits pipeline or insights code to "fix" a number - it files an issue for the owner.

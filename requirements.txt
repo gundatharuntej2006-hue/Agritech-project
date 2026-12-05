@@ -1,0 +1,11 @@
+# Whole project, Python 3.13.2 (Role A's training environment): pipeline + API + insights + tests.
+# Versions below match Role A's requirements.txt on the atul branch.
+-r backend/requirements.txt
+PyYAML==6.0.3
+requests==2.33.1
+geopandas==1.1.3
+pyproj==3.7.2
+shapely==2.1.2
+RapidFuzz==3.14.6
+httpx==0.29.0
+pytest==9.0.3

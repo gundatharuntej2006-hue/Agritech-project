@@ -1,0 +1,19 @@
+# docker compose up --build   ->  UI http://localhost:5173   API http://localhost:8000/docs
+# Serves artifacts/ (Role A + Role C releases). Before they exist, use the demo fixtures:
+#   $env:ARTIFACTS="./artifacts_demo"; docker compose up --build
+# The ui service is Role D's frontend/Dockerfile (Vite build -> nginx on port 80). VITE_API is
+# baked in at build time and is called from the browser, so it must be the host URL of the api.
+services:
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment:
+      - ARTIFACT_DIR=/app/artifacts
+      - CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+    volumes: ["${ARTIFACTS:-./artifacts}:/app/artifacts:ro"]
+    ports: ["8000:8000"]
+  ui:
+    build:
+      context: ./frontend
+      args: [VITE_API=http://localhost:8000/api]
+    ports: ["5173:80"]
+    depends_on: [api]

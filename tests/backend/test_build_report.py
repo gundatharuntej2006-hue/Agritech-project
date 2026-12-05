@@ -1,0 +1,51 @@
+"""Report builder (B8): numbers come only from the audited files; demo, failing audit and unknown keys refuse."""
+import json
+
+import pytest
+
+import build_report as br
+
+
+def test_lookup_paths_and_selectors():
+    d = {"a": {"b": [10, 20]}, "s": [{"name": "T+2,P-20", "v": -3.0}, {"name": "T+1", "v": -1.0}]}
+    assert br.lookup(d, "a.b.1") == 20
+    assert br.lookup(d, "s[name=T+2,P-20].v") == -3.0
+    with pytest.raises(KeyError):
+        br.lookup(d, "s[name=nope].v")
+
+
+def test_formats():
+    assert br.fmt(0.1234, "pct") == "12.3%" and br.fmt(0.05, "pct_signed") == "+5.0%"
+    assert br.fmt(-4.26, "pct_value_signed") == "-4.3%"
+    assert br.fmt([0.01, 0.2], "ci_pct") == "1.0% to 20.0%" and br.fmt(174647, "int") == "174,647"
+    with pytest.raises(ValueError):
+        br.fmt(None, "pct")
+
+
+def test_refuses_demo_without_flag(demo_dir, tmp_path):
+    with pytest.raises(SystemExit, match="DEMO"):
+        br.build(demo_dir, tmp_path / "r.md", skip_tests=True)
+
+
+def test_demo_preview_fills_and_traces(demo_dir, tmp_path):
+    r = br.build(demo_dir, tmp_path / "r.md", demo=True, skip_tests=True)
+    text = r["out"].read_text(encoding="utf-8")
+    m = json.loads((demo_dir / "metrics.json").read_text(encoding="utf-8"))
+    assert "{{" not in text and "DEMO LAYOUT PREVIEW" in text and r["numbers"] > 10
+    assert br.fmt(m["test"]["skill"], "pct") in text and "number trace" in text
+
+
+def test_refuses_when_audit_fails(copy_of, tmp_path):
+    art = copy_of(edit=lambda m: m["test"].update(skill=0.99))   # a number that does not recompute
+    with pytest.raises(SystemExit, match="audit fails"):
+        br.build(art, tmp_path / "r.md", demo=True, skip_tests=True)
+
+
+def test_unknown_placeholder_stops_build(demo_dir, tmp_path, monkeypatch):
+    ch = tmp_path / "report" / "chapters"
+    ch.mkdir(parents=True)
+    (ch / "x.md").write_text("value {{metrics:test.no_such_key:pct}}", encoding="utf-8")
+    monkeypatch.setattr(br, "ROOT", tmp_path)
+    monkeypatch.setattr(br, "CHAPTERS", [("chapters/x.md", "B", "X")])
+    with pytest.raises(SystemExit, match="unresolved"):
+        br.build(demo_dir, tmp_path / "r.md", demo=True, skip_tests=True)
