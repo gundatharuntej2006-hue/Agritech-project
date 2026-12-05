@@ -28,7 +28,7 @@ export type ResearchSummary = {
 export type Vulnerability = { state: string; district: string; main_crop: string | null; impact_pct: number | null }
 export type Insights = { is_demo: boolean; top_vulnerable: Vulnerability[] }
 export type Scenario = { crop: string; season: string; scenario: string; impact_pct: number | null; reliable: boolean }
-export type Feature = { unit: string; group: string; description: string; min: number | null; max: number | null }
+export type Feature = { name: string; unit: string; group: string; description: string; min: number | null; max: number | null }
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -67,5 +67,5 @@ export const api = {
   scenarios: (state: string, district: string, signal: AbortSignal) =>
     request<Scenario[]>('/insights/scenarios?' + new URLSearchParams({ state_name: state, district }), signal),
   simulate: (body: SimulationInput, signal: AbortSignal) => request<Simulation>('/simulate', signal, body),
-  features: (signal: AbortSignal) => request<Record<string, Feature>>('/meta/features', signal),
+  features: (signal: AbortSignal) => request<Feature[]>('/meta/features', signal),
 }

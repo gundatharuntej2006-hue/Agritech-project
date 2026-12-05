@@ -63,6 +63,19 @@ test('retries an unreachable API without reloading the page', async () => {
   expect(status).toHaveBeenCalledTimes(2)
 })
 
+test('renders weather feature names from the API list', async () => {
+  mockStatus('trained')
+  vi.spyOn(api, 'features').mockResolvedValue([
+    { name: 'p_tot', unit: 'mm', group: 'water', description: 'Seasonal rainfall', min: 0, max: 1800 },
+    { name: 't_max', unit: '°C', group: 'heat', description: 'Mean daily maximum temperature', min: null, max: 45 },
+  ])
+  renderApp('/method')
+  const rainfall = (await screen.findByRole('rowheader', { name: 'p_tot' })).closest('tr')!
+  expect(within(rainfall).getByRole('cell', { name: '0 to 1800' })).toBeVisible()
+  const heat = screen.getByRole('rowheader', { name: 't_max' }).closest('tr')!
+  expect(within(heat).getByRole('cell', { name: '— to 45' })).toBeVisible()
+})
+
 test('reloads districts, submits weather changes, and handles a simulator error', async () => {
   mockStatus('trained')
   vi.spyOn(api, 'options').mockResolvedValue({

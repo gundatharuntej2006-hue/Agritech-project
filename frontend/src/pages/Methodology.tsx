@@ -21,8 +21,8 @@ export default function Methodology({ canRead }: { canRead: boolean }) {
       {features.state === 'error' && <p role="alert">Feature metadata is unavailable. {features.error.message}</p>}
       {features.state === 'ready' && <div className="table-scroll"><table>
         <thead><tr><th scope="col">Feature</th><th scope="col">Group</th><th scope="col">Unit</th><th scope="col">Description</th><th scope="col">Training range</th></tr></thead>
-        <tbody>{Object.entries(features.data).map(([name, feature]) => <tr key={name}>
-          <th scope="row">{name}</th><td>{feature.group}</td><td>{feature.unit}</td><td>{feature.description}</td>
+        <tbody>{features.data.map(feature => <tr key={feature.name}>
+          <th scope="row">{feature.name}</th><td>{feature.group}</td><td>{feature.unit}</td><td>{feature.description}</td>
           <td>{feature.min ?? '—'} to {feature.max ?? '—'}</td>
         </tr>)}</tbody>
       </table></div>}
