@@ -35,5 +35,5 @@ hi = df.groupby("crop").yield_t_ha.transform(lambda s: s.quantile(1 - q))
 df = df[(df.yield_t_ha > lo) & (df.yield_t_ha < hi)];        log["tails_trimmed"] = len(df)
 
 df.to_parquet("data/interim/crops_clean.parquet", index=False)
-json.dump(log, open("data/interim/filter_log_crops.json", "w"), indent=2)
+json.dump(log, open("data/interim/filter_log_crops.json", "w", encoding="utf-8"), indent=2)
 print(json.dumps(log, indent=2))

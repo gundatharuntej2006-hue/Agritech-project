@@ -1,7 +1,7 @@
 [
   {
     "name": "t_mean",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "thermal",
     "description": "Mean daily temperature",
     "min": -15.87269736842105,
@@ -9,7 +9,7 @@
   },
   {
     "name": "t_max",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "thermal",
     "description": "Mean daily maximum temperature",
     "min": -10.79337748344371,
@@ -17,7 +17,7 @@
   },
   {
     "name": "t_min",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "thermal",
     "description": "Mean daily minimum temperature",
     "min": -21.191788079470204,
@@ -25,7 +25,7 @@
   },
   {
     "name": "t_p95_max",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "thermal",
     "description": "95th percentile of daily maximum (hottest days)",
     "min": -5.42,
@@ -33,7 +33,7 @@
   },
   {
     "name": "dtr",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "thermal",
     "description": "Mean day-night temperature range",
     "min": 0.8338630136986301,
@@ -81,9 +81,9 @@
   },
   {
     "name": "gdd",
-    "unit": "°C·day",
+    "unit": "Â°CÂ·day",
     "group": "thermal_time",
-    "description": "Growing degree days, 10-30 °C",
+    "description": "Growing degree days, 10-30 Â°C",
     "min": 0.0,
     "max": 6779.960000000001
   },
@@ -91,7 +91,7 @@
     "name": "n_heat",
     "unit": "days",
     "group": "thermal_time",
-    "description": "Days with Tmax > 35 °C",
+    "description": "Days with Tmax > 35 Â°C",
     "min": 0.0,
     "max": 257.0
   },
@@ -99,7 +99,7 @@
     "name": "n_cold",
     "unit": "days",
     "group": "thermal_time",
-    "description": "Nights with Tmin < 10 °C",
+    "description": "Nights with Tmin < 10 Â°C",
     "min": 0.0,
     "max": 366.0
   },
@@ -113,7 +113,7 @@
   },
   {
     "name": "t_anom",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "departures",
     "description": "Temperature departure from the training-era normal",
     "min": -2.907792041078306,
@@ -145,7 +145,7 @@
   },
   {
     "name": "srad",
-    "unit": "MJ/m²/day",
+    "unit": "MJ/mÂ²/day",
     "group": "atmosphere",
     "description": "Mean all-sky surface solar radiation",
     "min": 8.440860927152317,
@@ -153,9 +153,9 @@
   },
   {
     "name": "edd30",
-    "unit": "°C·day",
+    "unit": "Â°CÂ·day",
     "group": "extensions",
-    "description": "Extreme degree days above 30 °C (single sine)",
+    "description": "Extreme degree days above 30 Â°C (single sine)",
     "min": 0.0,
     "max": 1223.2394879985197
   },
@@ -241,7 +241,7 @@
   },
   {
     "name": "imd_tmax",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "imd",
     "description": "IMD gridded mean daily maximum temperature",
     "min": 13.47588666413129,
@@ -249,7 +249,7 @@
   },
   {
     "name": "imd_tmin",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "imd",
     "description": "IMD gridded mean daily minimum temperature",
     "min": 1.6838203467241228,
@@ -257,9 +257,9 @@
   },
   {
     "name": "imd_edd30",
-    "unit": "°C·day",
+    "unit": "Â°CÂ·day",
     "group": "imd",
-    "description": "IMD extreme degree days above 30 °C",
+    "description": "IMD extreme degree days above 30 Â°C",
     "min": 0.0,
     "max": 824.95573635585
   },
@@ -267,7 +267,7 @@
     "name": "imd_n_heat",
     "unit": "days",
     "group": "imd",
-    "description": "IMD days with Tmax > 35 °C",
+    "description": "IMD days with Tmax > 35 Â°C",
     "min": 0.0,
     "max": 211.0
   },
@@ -281,7 +281,7 @@
   },
   {
     "name": "imd_tx_anom",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "imd",
     "description": "IMD Tmax departure from the training-era normal",
     "min": -1.8752722268416626,
@@ -329,7 +329,7 @@
   },
   {
     "name": "imd_tx_m1_anom",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "timing",
     "description": "Month 1 of season: Tmax departure from normal",
     "min": -5.033585258046472,
@@ -337,7 +337,7 @@
   },
   {
     "name": "imd_tx_m2_anom",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "timing",
     "description": "Month 2 of season: Tmax departure from normal",
     "min": -2.9314543189374973,
@@ -345,7 +345,7 @@
   },
   {
     "name": "imd_tx_m3_anom",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "timing",
     "description": "Month 3 of season: Tmax departure from normal",
     "min": -4.399418787822391,
@@ -353,7 +353,7 @@
   },
   {
     "name": "imd_tx_m4_anom",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "timing",
     "description": "Month 4 of season: Tmax departure from normal",
     "min": -4.9214065643102884,
@@ -361,7 +361,7 @@
   },
   {
     "name": "imd_tx_m5_anom",
-    "unit": "°C",
+    "unit": "Â°C",
     "group": "timing",
     "description": "Month 5 of season: Tmax departure from normal",
     "min": -2.9918090863398383,

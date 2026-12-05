@@ -76,7 +76,7 @@ META = {  # name: (unit, group, description)
 tr = panel[panel.crop_year <= TE]
 meta = [{"name": f, "unit": u, "group": g, "description": d,
          "min": float(tr[f].min()), "max": float(tr[f].max())} for f, (u, g, d) in META.items()]
-json.dump(meta, open(ART / "feature_meta.json", "w"), indent=2, ensure_ascii=False)
+json.dump(meta, open(ART / "feature_meta.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 
 metrics = {"version": "3.0.0", "created": dt.datetime.now().isoformat(), "is_demo": False,
            "years": cfg["years"], "data": json.load(open(ART / "filter_log.json")),
@@ -97,5 +97,5 @@ metrics = {"version": "3.0.0", "created": dt.datetime.now().isoformat(), "is_dem
                         "shrink": "prediction scale factor chosen by CV on training years",
                         "holdout_history": "v1 (Theil-Sen trend, no shrink) and v2 (+ blended trend, CV shrink) were each evaluated on 2016-2020 once; v3 adds IMD gridded rain/temperature and monthly timing features. Every change was chosen on <=2015 data only; all three results are reported (artifacts/v1, v2)",
                         "imd": "IMD 0.25 deg rain and 1 deg Tmax/Tmin averaged over district polygons; normals from training years (refitted without year t in LOYO)"}}
-json.dump(metrics, open(ART / "metrics.json", "w"), indent=2, default=float, ensure_ascii=False)
+json.dump(metrics, open(ART / "metrics.json", "w", encoding="utf-8"), indent=2, default=float, ensure_ascii=False)
 print(f"artefacts written: {len(panel)} panel rows, {panel.point_id.nunique()} daily files")

@@ -27,5 +27,5 @@ log.update(series=int(panel.series_id.nunique()), districts=int(panel.point_id.n
            crops=int(panel.crop.nunique()), states=int(panel.state.nunique()))
 
 panel.to_parquet("data/processed/panel.parquet", index=False)
-json.dump(log, open("artifacts/filter_log.json", "w"), indent=2)
+json.dump(log, open("artifacts/filter_log.json", "w", encoding="utf-8"), indent=2)
 print(json.dumps(log, indent=2))
