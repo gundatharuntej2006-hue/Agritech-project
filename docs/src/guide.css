@@ -1,0 +1,58 @@
+@page { size: A4; margin: 18mm 16mm 18mm 16mm;
+  @top-left { content: "Weather Impact Analysis for Agriculture | __DOC__"; font: italic 8pt Georgia, serif; color: #777; }
+  @bottom-left { content: "Dept of AI & ML, BMSIT&M | BAIP508 Environmental Science Project | Batch 5A/A10"; font: 8pt Georgia, serif; color: #777; }
+  @bottom-right { content: "Page " counter(page); font: 8pt Georgia, serif; color: #777; } }
+@page :first { @top-left { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+body { font: 10.5pt/1.45 Georgia, "Times New Roman", serif; color: #222; }
+h1, h2, h3, .ch, th { font-family: Arial, Helvetica, sans-serif; }
+h1.part { color: #1d4e31; font-size: 21pt; margin: 0 0 8pt; break-before: page; }
+h2 { color: #1d4e31; font-size: 14pt; margin: 14pt 0 5pt; break-after: avoid; }
+h3 { font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { text-align: justify; margin: 4pt 0 6pt; }
+ul, ol { margin: 4pt 0 8pt; padding-left: 18pt; } li { margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font: 8.6pt/1.35 Arial, sans-serif; }
+th { background: #e8f1ea; text-align: left; font-weight: bold; }
+th, td { border: 1px solid #cfd8d2; padding: 4pt 5pt; vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #fafbfa; }
+pre { background: #f6f7f6; border: 1px solid #dde2de; padding: 6pt 8pt; font: 7.4pt/1.32 Consolas, "Courier New", monospace;
+      white-space: pre-wrap; word-break: break-word; margin: 2pt 0 10pt; }
+.ctitle { font: bold 8pt Consolas, monospace; color: #1d4e31; margin-top: 8pt; }
+code { font: 8.6pt Consolas, monospace; background: #f1f3f1; padding: 0 2pt; }
+.box { padding: 7pt 9pt; margin: 8pt 0; border: 1px solid; font-size: 10pt; break-inside: avoid; }
+.box.green { background: #eef5ef; border-color: #b9d3bf; }
+.box.warn { background: #fdf6e3; border-color: #ecd28d; }
+.box.note { background: #f3f5f9; border-color: #c9d1e0; }
+.small { font-size: 9pt; color: #444; }
+.caption { text-align: center; font-size: 9pt; color: #555; font-style: italic; }
+.check { font: 10pt/1.7 Arial, sans-serif; margin: 6pt 0 0 10pt; }
+.cover { text-align: center; padding-top: 45mm; }
+.cover .dept { font: bold 13pt Arial; color: #666; } .cover .dept span { font-weight: normal; font-size: 11pt; }
+.cover .course { font: bold 15pt Georgia; margin: 22pt 0 14pt; }
+.cover .title { color: #1d4e31; font: bold 27pt/1.2 Arial; margin: 0 0 16pt; break-before: auto; }
+.cover .sub { font: 14pt/1.4 Arial; color: #666; margin-bottom: 14pt; }
+.cover .roles { font: bold 10pt Arial; margin-bottom: 24pt; }
+.cover table { width: 92%; margin: 0 auto 14pt; }
+.cover .ver { font: 10pt Arial; color: #666; margin-top: 22pt; }
+.toc { break-before: page; }
+.toc h1 { color: #1d4e31; font: bold 21pt Arial; }
+.toc a { color: #222; text-decoration: none; }
+.toc .l1 { font: bold 11pt Arial; margin: 8pt 0 2pt; }
+.toc .l2 { font: 10pt Arial; color: #555; margin: 1pt 0 1pt 18pt; }
+.flow { display: flex; gap: 6pt; font: 8pt Arial; margin: 6pt 0; }
+.flow .col { flex: 1; }
+.flow .ch { font-weight: bold; font-size: 8.5pt; margin-bottom: 4pt; text-align: center; }
+.flow .col > div:not(.ch) { border: 1px solid; border-radius: 4pt; padding: 4pt; margin-bottom: 4pt; text-align: center; }
+.flow .a > div:not(.ch) { background: #e3eefc; border-color: #4a86d8; } .flow .a .ch { color: #2a6fd0; }
+.flow .b > div:not(.ch) { background: #fdebdc; border-color: #ef8a3c; } .flow .b .ch { color: #e0702a; }
+.flow .c > div:not(.ch) { background: #dff3f0; border-color: #2e9e8f; } .flow .c .ch { color: #23867a; }
+.flow .d > div:not(.ch) { background: #fbe3e3; border-color: #d24b4b; } .flow .d .ch { color: #c03a3a; }
+.flow .s > div:not(.ch) { background: #e8f2e9; border-color: #3d6b48; } .flow .s .ch { color: #1d4e31; }
+.mono { font: 7.3pt/1.4 Consolas, monospace; }
+.gantt td { text-align: center; font-size: 7.5pt; } .gantt td:first-child { text-align: left; }
+.gantt td.gA { background: #2a78d6 !important; color: #fff; font-weight: bold; }
+.gantt td.gB { background: #ef7a2c !important; color: #fff; font-weight: bold; }
+.gantt td.gC { background: #23998a !important; color: #fff; font-weight: bold; }
+.gantt td.gD { background: #d24b4b !important; color: #fff; font-weight: bold; }
+.gantt td.gABCD { background: #6f4fd8 !important; color: #fff; font-weight: bold; }
+ol.refs li { margin-bottom: 4pt; font-size: 9.5pt; }

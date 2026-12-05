@@ -1,0 +1,21 @@
+# raw and intermediate data are re-created by the pipeline scripts
+data/*
+!data/interim/
+data/interim/*
+!data/interim/district_map.parquet
+!data/interim/district_match_report.csv
+# artefacts are shared as a zip (see README); only small JSON summaries are tracked
+artifacts/*
+!artifacts/metrics.json
+!artifacts/filter_log.json
+!artifacts/feature_meta.json
+!artifacts/v1/
+!artifacts/v2/
+artifacts/v1/*
+artifacts/v2/*
+!artifacts/v1/metrics.json
+!artifacts/v2/metrics.json
+docs/src/*.html
+.venv/
+__pycache__/
+*.pyc

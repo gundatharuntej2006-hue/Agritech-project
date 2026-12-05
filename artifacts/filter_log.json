@@ -1,0 +1,15 @@
+{
+  "raw": 455359,
+  "in_scope": 370275,
+  "tonne_crops": 350460,
+  "area_prod_present": 342584,
+  "area_ge_min": 218633,
+  "tails_trimmed": 216326,
+  "matched_weather": 213668,
+  "joined_weather": 213668,
+  "series_ge_min_years": 174647,
+  "series": 9372,
+  "districts": 628,
+  "crops": 47,
+  "states": 32
+}

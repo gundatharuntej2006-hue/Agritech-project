@@ -1,0 +1,24 @@
+# config/config.yaml  (single source of truth for every threshold)
+years: {start: 1997, end: 2020, train_end: 2015}
+crop_columns:            # India Data Portal APY file (DES), 1997-98 .. 2022-23
+  state_name: state
+  district_name: district
+  year: crop_year
+  season: season
+  crop_name: crop
+  area: area_ha
+  production: production_t
+  production_unit: production_unit
+tonne_unit: Tonnes         # keep only rows whose production_unit is this
+valid_seasons: [Kharif, Rabi, Summer, Autumn, Winter, Whole Year]   # drops 'Total' (double count)
+non_tonne_crops: [Cotton(Lint), Jute, Mesta, Coconut, Arecanut, Sannhamp]
+state_aliases: {Orissa: Odisha, Uttaranchal: Uttarakhand, Pondicherry: Puducherry,
+                Andaman And Nicobar Islands: Andaman And Nicobar, Ladakh: Jammu And Kashmir}
+filters: {min_area_ha: 200, tail_pct: 0.5, min_series_years: 10}
+match: {jw_threshold: 0.84}
+power:
+  params: [T2M, T2M_MAX, T2M_MIN, PRECTOTCORR, RH2M, WS2M,
+           ALLSKY_SFC_SW_DWN, GWETROOT]
+  start: "19970101"
+  end: "20211231"        # one extra year so Rabi 2020 (ends Mar 2021) is covered
+seed: 42
