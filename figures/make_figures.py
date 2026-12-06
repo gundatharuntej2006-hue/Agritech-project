@@ -130,11 +130,12 @@ def scenarios_figure(insights):
             ax.annotate("Unavailable", (0, y), xytext=(6, 0), textcoords="offset points", va="center", color=MUTED)
         else:
             ax.barh(y, value, height=0.53, color=LOSS if value < 0 else GAIN)
-            ax.annotate(f"{value:+.1f}%" if value else "0.0%", (value, y),
+            rounded = round(value, 2)
+            ax.annotate(f"{rounded:+.2f}%" if rounded else "0.00%", (value, y),
                         xytext=(-5 if value < 0 else 5, 0), textcoords="offset points",
                         ha="right" if value < 0 else "left", va="center", color=INK)
         share = row["share_out_of_range"]
-        shares.text(0.5, y, "—" if share is None else f"{share:.1%}", ha="center", va="center", color=INK)
+        shares.text(0.5, y, "—" if share is None else f"{share:.2%}", ha="center", va="center", color=INK)
     labels = []
     for row in rows:
         changes = [
@@ -211,17 +212,22 @@ def select_curves(curves, requested):
 def curves_figure(curves, selected):
     fig, axes = plt.subplots(1, len(selected), figsize=(3.35 * len(selected), 3.8), sharey=True, layout="constrained")
     fig.suptitle("Crop response to seasonal weather", x=0.02, ha="left", weight="bold")
+    peak_effect = 0.0
     for ax, (crop, feature) in zip(axes, selected):
         curve = curves[crop][feature]
         grid, effects = curve["x"], curve["effect_pct"]
         if not grid or len(grid) != len(effects) or not all(map(isfinite, [*grid, *effects])):
             raise ValueError(f"Invalid response curve for {crop} / {feature}.")
+        peak_effect = max(peak_effect, max(map(abs, effects)))
         ax.set_title(crop, loc="left", weight="bold", size=11)
         ax.axhline(0, color=MUTED, lw=0.8)
         ax.grid(axis="y", color=GRID)
         ax.set_axisbelow(True)
         ax.plot(grid, effects, color=GAIN, lw=2, marker="o", markersize=2.5)
         ax.set_xlabel(FEATURE_LABELS.get(feature, feature), fontsize=9)
+    # Keep negligible changes on a readable, shared scale centered at zero.
+    extent = max(0.5, peak_effect * 1.1)
+    axes[0].set_ylim(-extent, extent)
     axes[0].set_ylabel("Centered model yield effect (%)")
     return fig
 
