@@ -3,23 +3,9 @@ import type { FormEvent } from 'react'
 import { api } from '../api'
 import type { SimulationInput } from '../api'
 import { isPending, percent, useRequest, yieldValue } from '../data'
+import { Select } from '../components/SelectionFields'
 
 const YieldChart = lazy(() => import('../components/YieldChart'))
-
-function Select({ label, value, options, onChange }: {
-  label: string
-  value: string
-  options: readonly (string | number)[]
-  onChange: (value: string) => void
-}) {
-  return <label className="field">
-    {label}
-    <select value={value} disabled={!options.length} onChange={event => onChange(event.target.value)}>
-      <option value="">Select {label.toLowerCase()}</option>
-      {options.map(option => <option key={option} value={option}>{option}</option>)}
-    </select>
-  </label>
-}
 
 function Scenarios({ state, district, crop, season }: { state: string; district: string; crop: string; season: string }) {
   const load = useCallback((signal: AbortSignal) => api.scenarios(state, district, signal), [state, district])
@@ -116,6 +102,9 @@ export default function Simulator({ canRead }: { canRead: boolean }) {
         {result.state === 'ready' && <>
           {result.data.is_demo && <p className="notice warning">Demo simulation result.</p>}
           {result.data.confidence === 'low' && <p className="notice warning" role="alert">Outside the training range. Treat this estimate with caution.</p>}
+          {!!result.data.out_of_range?.length && <p className="muted">Outside range: {result.data.out_of_range.join(', ')}.</p>}
+          {result.data.crop_reliable === false && <p className="muted">This crop did not show clear hold-out skill above the trend-only baseline.</p>}
+          {result.data.change_vs_observed_pct != null && <p>Estimated change from the model’s observed-weather estimate: {percent(result.data.change_vs_observed_pct)}.</p>}
           <dl className="yield-values">{yields.map(row => <div key={row.label}>
             <dt>{row.label}</dt><dd>{yieldValue(row.value)} <small>t/ha</small></dd>
           </div>)}</dl>

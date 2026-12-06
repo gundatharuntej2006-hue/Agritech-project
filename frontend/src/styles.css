@@ -88,12 +88,35 @@ legend { padding-right: .65rem; font-weight: 700; }
 .yield-values dd { margin: 0; font-weight: 700; font-size: 1.35rem; }
 .yield-values small { font-size: .75rem; font-weight: 500; white-space: nowrap; }
 .chart { width: 100%; min-width: 0; }
+.result-stack { display: grid; gap: 1rem; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .75rem; }
+.filter-form > :not(:first-child), .inline-filter { margin-top: .8rem; }
+.inline-filter { max-width: 24rem; margin-bottom: .65rem; }
+.skill-track { position: relative; min-width: 8rem; height: 1.55rem; background: #edf3f1; border-radius: .2rem; }
+.skill-zero, .skill-bar, .skill-ci { position: absolute; }
+.skill-zero { top: 0; height: 100%; width: 1px; background: #4c6459; }
+.skill-bar { top: 25%; height: 50%; background: #72a6ce; }
+.skill-ci { top: 25%; height: 50%; border-inline: 1px solid #192f26; background: linear-gradient(transparent calc(50% - .5px), #192f26 calc(50% - .5px), #192f26 calc(50% + .5px), transparent calc(50% + .5px)); }
+details { margin-block: .8rem; }
+summary { color: var(--green); cursor: pointer; font-weight: 650; padding-block: .4rem; }
+.district-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); gap: 1.5rem; margin-top: .8rem; }
+.district-map { display: block; width: 100%; height: auto; background: #f7f9f8; border: 1px solid var(--border); border-radius: .65rem; }
+.district-map path { cursor: pointer; }
+.map-legend { margin: .75rem auto .5rem; max-width: 26rem; }
+.map-gradient { display: block; height: .65rem; background: linear-gradient(90deg, #a92e36, white, #2166ac); border: 1px solid #a4adb4; }
+.map-legend div { display: flex; justify-content: space-between; font-size: .85rem; }
+.map-missing { font-size: .85rem; text-align: center; }
+.map-missing span { display: inline-block; width: .9rem; height: .65rem; background: #d6d9dc; border: 1px solid #a4adb4; }
+.district-detail { padding: 1rem; background: #f3f6f2; border-radius: .65rem; align-self: start; }
+.district-detail > div { margin-top: 1rem; }
+.district-detail strong { color: var(--blue); font-size: 1.5rem; }
 .pipeline { margin-bottom: 0; padding-left: 1.3rem; }
 .pipeline li { padding: .4rem 0 .4rem .35rem; }
 .pipeline li p { color: var(--muted); }
 
 @media (max-width: 730px) {
   .simulator-grid { grid-template-columns: 1fr; }
+  .district-layout { grid-template-columns: 1fr; }
   .header-inner { gap: .25rem 1.2rem; }
 }
 @media (max-width: 560px) {

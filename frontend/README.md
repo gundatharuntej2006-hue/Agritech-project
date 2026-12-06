@@ -16,9 +16,20 @@ $env:ARTIFACT_DIR = "artifacts_demo"
 py -m uvicorn backend.app.main:app
 ```
 
-Overview, Weather Simulator and Methodology are available. The app reads the model status before requesting results. When the API is offline or the model needs training, the UI shows the status and keeps numerical results out of view. Use the backend's demo artefacts to try the simulator before the first trained model is available.
+The frontend includes Overview, Weather Simulator, Climate Explorer, Crop Comparison, ML Research Lab, Methodology and Climate Risk. The app reads the model status before requesting results. When the API is offline or the model needs training, the UI shows the status and keeps numerical results out of view. Use the backend's demo artefacts to try the simulator with labelled fixture data.
 
 Methodology prefers `/api/meta/features`. Without live metadata, it shows the names, groups, units and descriptions exported in the `artifacts-v1` feature catalogue, including IMD and monthly departures. Training ranges come from the live API.
+
+### Interactive map
+
+Climate Risk appears once the API reports that its insights match the loaded model. The page gets all estimates from the vulnerability endpoint and joins them to the district boundaries by state and district. Prepare the geometry with `python figures/make_map_data.py` at the repository root and copy it before starting Vite or building the frontend.
+
+```powershell
+New-Item -ItemType Directory -Path frontend/public -Force | Out-Null
+Copy-Item artifacts/insights/districts.geojson frontend/public/districts.geojson
+```
+
+For demo mode, use `artifacts_demo/insights/districts.geojson` instead. Use the boundaries from the same release as the running API. The local asset is Git-ignored. To serve it from a different URL, set `VITE_DISTRICT_MAP` for an npm build, or pass the geometry to nginx at `/districts.geojson` at deployment. The rankings remain available when the boundary file is missing.
 
 ```sh
 npm test

@@ -45,11 +45,20 @@ test('renders trained metrics and handles pending climate insights', async () =>
   })
   vi.spyOn(api, 'insights').mockRejectedValue(new ApiError(404, 'Pending'))
   renderApp()
-  expect(await screen.findByText('3.0%')).toBeVisible()
-  expect(screen.getByText(/confidence interval -1.0% to 5.0%/i)).toBeVisible()
+  expect(await screen.findByText('3.00%')).toBeVisible()
+  expect(screen.getByText(/confidence interval -1.00% to 5.00%/i)).toBeVisible()
   expect(await screen.findByText('Climate insights pending.')).toBeVisible()
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Climate Risk' })).not.toBeInTheDocument()
+})
+
+test('keeps the direct Climate Risk route available in a pending state', async () => {
+  mockStatus('trained')
+  const ranking = vi.spyOn(api, 'vulnerability')
+  renderApp('/risk')
+  expect(await screen.findByRole('heading', { name: 'Climate Risk' })).toBeVisible()
+  expect(screen.getByText('Climate insights pending.')).toBeVisible()
+  expect(ranking).not.toHaveBeenCalled()
 })
 
 test('retries an unreachable API without reloading the page', async () => {

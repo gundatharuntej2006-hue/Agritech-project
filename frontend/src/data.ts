@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ApiError } from './api'
 
-type Result<T> =
+export type Result<T> =
   | { state: 'idle' | 'loading' }
   | { state: 'error'; error: Error }
   | { state: 'ready'; data: T }
@@ -32,6 +32,12 @@ export function isPending(error: Error) {
 }
 
 export const count = (value: number | null) => value == null ? '—' : value.toLocaleString('en-IN')
-export const percent = (value: number | null) => value == null ? '—' : `${value.toFixed(1)}%`
-export const skill = (value: number | null) => percent(value == null ? null : value * 100)
+export function percent(value: number | null, precision = 1) {
+  if (value == null) return '—'
+  const rounded = Number(value.toFixed(precision))
+  return `${rounded.toFixed(precision)}%`
+}
+export const skill = (value: number | null) => percent(value == null ? null : value * 100, 2)
 export const yieldValue = (value: number | null) => value == null ? '—' : value.toFixed(2)
+export const interval = (value: [number | null, number | null] | null | undefined) =>
+  value?.[0] == null || value[1] == null ? '—' : `${skill(value[0])} to ${skill(value[1])}`
