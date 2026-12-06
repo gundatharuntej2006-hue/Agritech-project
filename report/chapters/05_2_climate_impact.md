@@ -1,5 +1,7 @@
 ## 5.2 Climate impact results
 
+This analysis uses the `artifacts-v1.2` release.
+
 ### Weather scenarios
 
 We compare five changes to daily weather observed during the 2011–2020 crop years. The scenarios add 1 °C or 2 °C to daily minimum, mean and maximum temperatures, change daily precipitation by −20% or +20%, or combine +2 °C with −20% precipitation. The scenarios apply these shifts to NASA POWER and to the IMD daily observations used by the selected model. For each district, crop, season and year, the trained model predicts a log yield anomaly from the observed weather and again from the perturbed weather. Both runs recompute the model's seasonal and monthly inputs using the same training-period weather normals. The yield impact in percent is `100 × [exp(a_scenario − a_observed) − 1]`. The same underlying yield trend applies to both predictions and cancels in the comparison.
@@ -47,7 +49,7 @@ The response curves use only crops with positive hold-out skill at the lower con
 
 Research on wheat in northern India linked exposure above 34 °C to faster senescence. Controlled experiments in rice found that heat during flowering reduced spikelet fertility in the cultivars studied. Those studies measure temperature exposure at specific growth stages. The seasonal response curves describe the fitted relationship at district scale. Their temperature axis differs from the short, growth-stage-specific exposures studied in the literature. [Wheat senescence study](https://www.nature.com/articles/nclimate1356) · [Rice spikelet fertility study](https://academic.oup.com/jxb/article/58/7/1627/512931)
 
-Over the sampled range, the rice curve generally falls as mean daily maximum temperature rises. The maize curve also falls across much of its seasonal rainfall grid, and the groundnut curve falls initially as the longest dry spell increases. Each curve varies one feature while holding the other model inputs fixed. This can create combinations of rainfall and temperature inputs that rarely occur together. Interpret the coordinated weather shifts in Figure 4 alongside these curves.
+The rice, maize and groundnut curves are nearly flat across their plotted ranges. All three end slightly below where they start, and their variation is small compared with the scenario effects in Figure 4. Each curve varies one feature while holding the other inputs fixed, including the IMD and monthly features. The weather scenarios shift daily weather and recompute those features together.
 
 ![Figure 6. Partial dependence on selected seasonal weather features.](../../figures/out/fig6_curves.png)
 
