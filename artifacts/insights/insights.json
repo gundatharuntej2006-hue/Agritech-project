@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "created": "2026-12-06T04:37:20+00:00",
+  "created": "2026-12-06T04:52:19+00:00",
   "is_demo": false,
   "model_version": "3.0.0",
   "baseline_years": [
@@ -12,28 +12,28 @@
       "name": "T+1",
       "temp_delta_c": 1,
       "rain_delta_pct": 0,
-      "median_impact_pct": -2.4541851491008315,
+      "median_impact_pct": -2.454185149100832,
       "share_out_of_range": 0.05844861273935131
     },
     {
       "name": "T+2",
       "temp_delta_c": 2,
       "rain_delta_pct": 0,
-      "median_impact_pct": -4.2305718605378,
+      "median_impact_pct": -4.230571860537801,
       "share_out_of_range": 0.3792777126481699
     },
     {
       "name": "P-20",
       "temp_delta_c": 0,
       "rain_delta_pct": -20,
-      "median_impact_pct": -0.043049023180351434,
+      "median_impact_pct": -0.04304902318035164,
       "share_out_of_range": 0.011293194886395356
     },
     {
       "name": "P+20",
       "temp_delta_c": 0,
       "rain_delta_pct": 20,
-      "median_impact_pct": -0.1468483025587029,
+      "median_impact_pct": -0.1468483025587027,
       "share_out_of_range": 0.014717244459331213
     },
     {
@@ -144,5 +144,6 @@
       "t_max",
       "wb"
     ]
-  }
+  },
+  "artifact_release": "artifacts-v1.2"
 }

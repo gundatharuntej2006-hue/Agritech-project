@@ -1,5 +1,6 @@
 """Publish the Role C summary for the API, audit, figures and report."""
 
+import argparse
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -53,7 +54,7 @@ def build_summary(scenarios, ranked, drought, curves, *, model_version, is_demo)
     }
 
 
-def run(artifacts):
+def run(artifacts, *, artifact_release=None):
     directory = artifacts / "insights"
     summary = build_summary(
         pd.read_parquet(directory / "scenarios.parquet"),
@@ -63,10 +64,15 @@ def run(artifacts):
         model_version=joblib.load(artifacts / "model.joblib")["version"],
         is_demo=read_json(artifacts / "metrics.json")["is_demo"],
     )
+    if artifact_release is not None:
+        summary["artifact_release"] = artifact_release
     output = directory / "insights.json"
     write_json(output, summary)
     return output
 
 
 if __name__ == "__main__":
-    print(run(ARTIFACTS))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--artifact-release", help="Tag of the input artefact bundle")
+    args = parser.parse_args()
+    print(run(ARTIFACTS, artifact_release=args.artifact_release))

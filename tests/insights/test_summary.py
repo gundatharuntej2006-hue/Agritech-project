@@ -46,9 +46,10 @@ def test_summary_agrees_with_its_source_files(tmp_path):
     write_json(tmp_path / "metrics.json", {"is_demo": True})
     joblib.dump({"version": "demo-v1"}, tmp_path / "model.joblib")
 
-    result = read_json(summary.run(tmp_path))
+    result = read_json(summary.run(tmp_path, artifact_release="artifacts-demo-v2"))
     assert result["is_demo"] is True
     assert result["model_version"] == "demo-v1"
+    assert result["artifact_release"] == "artifacts-demo-v2"
     assert datetime.fromisoformat(result["created"]).tzinfo == timezone.utc
     assert result["baseline_years"] == [2011, 2020]
     assert [item["name"] for item in result["scenarios"]] == list(SCENARIOS)
@@ -62,6 +63,7 @@ def test_summary_agrees_with_its_source_files(tmp_path):
     no_reliable.to_parquet(directory / "scenarios.parquet", index=False)
     vulnerability.run(tmp_path)
     result = read_json(summary.run(tmp_path))
+    assert "artifact_release" not in result
     assert not result["top_vulnerable"]
     assert all(item["median_impact_pct"] is None for item in result["scenarios"])
     assert all(item["share_out_of_range"] is None for item in result["scenarios"])
