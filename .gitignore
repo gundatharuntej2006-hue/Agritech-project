@@ -1,17 +1,37 @@
 # Python
 .venv/
+.venv-*/
 __pycache__/
 *.pyc
 .pytest_cache/
-# raw downloads are re-created by pipeline/01-03 (guide 3.2)
-data/
+# raw and intermediate data are re-created by the pipeline scripts (Role A)
+data/*
+!data/interim/
+data/interim/*
+!data/interim/district_map.parquet
+!data/interim/district_match_report.csv
+# artefacts are shared as a zip (see README); only small JSON summaries and Role C's insights are tracked
+artifacts/*
+!artifacts/metrics.json
+!artifacts/filter_log.json
+!artifacts/feature_meta.json
+!artifacts/v1/
+!artifacts/v2/
+artifacts/v1/*
+artifacts/v2/*
+!artifacts/v1/metrics.json
+!artifacts/v2/metrics.json
+!artifacts/insights/
+*.zip
+docs/src/*.html
 # frontend (Role D)
 frontend/node_modules/
 frontend/dist/
+# generated report and slides (scripts/build_report.py)
+report/build/
+slides/build/
 # editors / OS
 .vscode/
 .idea/
 Thumbs.db
 .DS_Store
-report/build/
-slides/build/

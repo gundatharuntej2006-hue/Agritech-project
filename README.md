@@ -24,6 +24,37 @@ Versions are pinned to Role A's training environment for model v3 (Python 3.13.2
 1.9.0, pandas 3.0.3, numpy 2.2.6) - `model.joblib` must be loaded with the same scikit-learn.
 `core/` is an exact copy of Role A's `core/` from the `atul` branch (model v3); Role B never edits it.
 
+## Role A - data pipeline and model (from the `atul` branch)
+
+| Folder | Contents |
+|---|---|
+| `config/` | `config.yaml` (all thresholds), `district_aliases.csv` (hand-reviewed district renames) |
+| `core/` | Shared code for all roles: seasons, weather features (NASA POWER + IMD), trend, model helpers |
+| `pipeline/` | Steps 01-08: crops, district matching, weather downloads, features, panel, training, evaluation, export |
+| `tests/core/` | Unit and leakage tests (`py -m pytest`) |
+| `data/interim/district_map.parquet` | District -> point_id, lat, lon (for map and joins) |
+| `artifacts/*.json` | metrics, filter log, feature metadata; `v1/`, `v2/` = earlier model versions for the report |
+
+`artifacts/` (~210 MB: model, panel, daily weather) is not in git. Download the `artifacts-v1.2` zip from the
+shared Drive folder and unzip it into the repository root; the git tag `artifacts-v1.2` marks the exact code
+that produced it. Role C's `artifacts/insights/` files are tracked (tag `insights-v1.2.1`).
+Build guides for all four roles: `docs/`.
+
+Re-run the pipeline from raw data (IMD grids in `data/raw/imd_rain`, `data/raw/imd_temp`):
+
+```powershell
+py pipeline/01_load_crops.py; py pipeline/02_geo_match.py
+py pipeline/03_fetch_power.py        # NASA POWER, ~45 min
+py pipeline/03b_imd_district.py
+py pipeline/04_season_features.py; py pipeline/04b_imd_features.py
+py pipeline/05_build_panel.py; py pipeline/06_train.py
+py pipeline/07_evaluate.py           # includes leave-one-year-out, ~40 min
+py pipeline/08_export.py
+```
+
+Data sources: DES APY crop statistics (India Data Portal), NASA POWER daily API, IMD gridded rainfall
+(0.25 deg) and temperature (1 deg), GADM 4.1.
+
 ## Demo fixtures (step B3) - so nobody is blocked
 
 `artifacts_demo/` holds the full contract with **synthetic** values (2 states, 3 districts, 3 crops):
