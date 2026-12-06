@@ -14,7 +14,9 @@ Regional warming motivates the temperature sensitivity tests. The magnitudes are
 | +20% rainfall | {{insights:scenarios[name=P+20].median_impact_pct:pct_value_signed}} | {{insights:scenarios[name=P+20].share_out_of_range:pct}} |
 | +2 °C and −20% rainfall | {{insights:scenarios[name=T+2,P-20].median_impact_pct:pct_value_signed}} | {{insights:scenarios[name=T+2,P-20].share_out_of_range:pct}} |
 
-A crop enters the headline scenario summaries when the lower bound of its hold-out skill confidence interval exceeds zero. The training-range share counts seasons where at least one checked model input lies outside its training bounds. The out-of-range share accompanies each +2 °C result because the model has less support for those seasons.
+A crop enters the headline scenario summaries when the lower bound of its hold-out skill confidence interval exceeds zero. The training-range share counts seasons where at least one observed model input lies outside its training bounds. The model fills missing inputs with training medians. The range check uses observed inputs, so an unavailable month in a short season does not count as extrapolation. The out-of-range share accompanies each +2 °C result because the model has less support for those seasons.
+
+The warming scenarios have larger median losses than either rainfall-only change in these simulations. The combined scenario has the largest median decline, and its out-of-range share shows that the estimated magnitude relies partly on extrapolation.
 
 ![Figure 4. Scenario yield impacts and the share outside the training range.](../../figures/out/fig4_scenarios.png)
 
@@ -34,6 +36,8 @@ Rank districts under +2 °C and −20% rainfall by the estimated mean yield chan
 | 8 | {{insights:top_vulnerable.7.district}} | {{insights:top_vulnerable.7.state}} | {{insights:top_vulnerable.7.impact_pct:pct_value_signed}} | {{insights:top_vulnerable.7.main_crop}} |
 | 9 | {{insights:top_vulnerable.8.district}} | {{insights:top_vulnerable.8.state}} | {{insights:top_vulnerable.8.impact_pct:pct_value_signed}} | {{insights:top_vulnerable.8.main_crop}} |
 | 10 | {{insights:top_vulnerable.9.district}} | {{insights:top_vulnerable.9.state}} | {{insights:top_vulnerable.9.impact_pct:pct_value_signed}} | {{insights:top_vulnerable.9.main_crop}} |
+
+The first three districts in the ranking are in Tamil Nadu, and rice is the main eligible crop in each.
 
 ![Figure 5. District sensitivity to +2 °C and 20% less rainfall.](../../figures/out/fig5_map.png)
 
