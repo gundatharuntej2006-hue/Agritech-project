@@ -1,0 +1,149 @@
+{
+  "version": "1.0.0",
+  "created": "2026-12-06T04:52:19+00:00",
+  "is_demo": false,
+  "model_version": "3.0.0",
+  "baseline_years": [
+    2011,
+    2020
+  ],
+  "scenarios": [
+    {
+      "name": "T+1",
+      "temp_delta_c": 1,
+      "rain_delta_pct": 0,
+      "median_impact_pct": -2.454185149100832,
+      "share_out_of_range": 0.05844861273935131
+    },
+    {
+      "name": "T+2",
+      "temp_delta_c": 2,
+      "rain_delta_pct": 0,
+      "median_impact_pct": -4.230571860537801,
+      "share_out_of_range": 0.3792777126481699
+    },
+    {
+      "name": "P-20",
+      "temp_delta_c": 0,
+      "rain_delta_pct": -20,
+      "median_impact_pct": -0.04304902318035164,
+      "share_out_of_range": 0.011293194886395356
+    },
+    {
+      "name": "P+20",
+      "temp_delta_c": 0,
+      "rain_delta_pct": 20,
+      "median_impact_pct": -0.1468483025587027,
+      "share_out_of_range": 0.014717244459331213
+    },
+    {
+      "name": "T+2,P-20",
+      "temp_delta_c": 2,
+      "rain_delta_pct": -20,
+      "median_impact_pct": -4.473191063594365,
+      "share_out_of_range": 0.37840953497459945
+    }
+  ],
+  "top_vulnerable": [
+    {
+      "state": "Tamil Nadu",
+      "district": "Virudhunagar",
+      "impact_pct": -16.825531131584597,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Pudukkottai",
+      "impact_pct": -15.425030907445898,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Vellore",
+      "impact_pct": -14.282682495993072,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Sivaganga",
+      "impact_pct": -13.84612828725188,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Kanniyakumari",
+      "impact_pct": -13.770600974404148,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Tirunelveli",
+      "impact_pct": -13.32146441469002,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Ramanathapuram",
+      "impact_pct": -13.23491040374853,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Madurai",
+      "impact_pct": -12.396416638319725,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Andhra Pradesh",
+      "district": "Sri Potti Sriramulu Nellore",
+      "impact_pct": -12.3804489364254,
+      "main_crop": "Rice"
+    },
+    {
+      "state": "Tamil Nadu",
+      "district": "Krishnagiri",
+      "impact_pct": -12.355639426547958,
+      "main_crop": "Ragi"
+    }
+  ],
+  "drought": {
+    "years": [
+      2002,
+      2009,
+      2014,
+      2015
+    ],
+    "skill_drought": 0.027134764244979848,
+    "ci_drought": [
+      0.009606187649631498,
+      0.04404523455510756
+    ],
+    "skill_normal": 0.01813561761609861,
+    "ci_normal": [
+      0.010829771977156188,
+      0.02582783870848307
+    ],
+    "shortfall_hit_rate": 0.4255255255255255
+  },
+  "curves": {
+    "crops": [
+      "Rice",
+      "Maize",
+      "Groundnut",
+      "Arhar/Tur",
+      "Gram",
+      "Moong(Green Gram)",
+      "Jowar",
+      "Dry Chillies"
+    ],
+    "features": [
+      "d_max",
+      "edd30",
+      "n_heat",
+      "p_tot",
+      "t_max",
+      "wb"
+    ]
+  },
+  "artifact_release": "artifacts-v1.2"
+}
