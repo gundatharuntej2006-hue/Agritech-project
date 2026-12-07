@@ -8,7 +8,7 @@ import math
 
 import pandas as pd
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import state as st
 from .state import S, require_model
@@ -19,6 +19,8 @@ router = APIRouter(tags=["simulator"])
 
 
 class SimIn(BaseModel):
+    # a misspelt field (e.g. "dt" for temp_delta_c) is a 422, never a silent "no change"
+    model_config = ConfigDict(extra="forbid")
     state: str
     district: str
     crop: str
