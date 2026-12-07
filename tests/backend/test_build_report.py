@@ -18,6 +18,10 @@ def test_formats():
     assert br.fmt(0.1234, "pct") == "12.3%" and br.fmt(0.05, "pct_signed") == "+5.0%"
     assert br.fmt(-4.26, "pct_value_signed") == "-4.3%"
     assert br.fmt([0.01, 0.2], "ci_pct") == "1.0% to 20.0%" and br.fmt(174647, "int") == "174,647"
+    assert br.fmt(0.00555, "pct2") == "0.56%" and br.fmt([0.00328, 0.00774], "ci_pct2") == "0.33% to 0.77%"
+    # a value that rounds to zero has no sign (no "-0.0%" in the report)
+    assert br.fmt(-0.043, "pct_value_signed") == "0.0%" and br.fmt(-0.00004, "pct2_signed") == "0.00%"
+    assert br.fmt(-0.0004, "f3") == "0.000" and br.fmt(0.05, "pct2_signed") == "+5.00%"
     with pytest.raises(ValueError):
         br.fmt(None, "pct")
 
@@ -32,7 +36,7 @@ def test_demo_preview_fills_and_traces(demo_dir, tmp_path):
     text = r["out"].read_text(encoding="utf-8")
     m = json.loads((demo_dir / "metrics.json").read_text(encoding="utf-8"))
     assert "{{" not in text and "DEMO LAYOUT PREVIEW" in text and r["numbers"] > 10
-    assert br.fmt(m["test"]["skill"], "pct") in text and "number trace" in text
+    assert br.fmt(m["test"]["skill"], "pct2") in text and "number trace" in text
 
 
 def test_refuses_when_audit_fails(copy_of, tmp_path):

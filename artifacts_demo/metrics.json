@@ -1,6 +1,6 @@
 {
   "version": "demo-3.0.0",
-  "created": "2026-12-05T22:53:16",
+  "created": "2026-12-06T15:06:36",
   "is_demo": true,
   "years": {
     "start": 1997,
@@ -41,6 +41,7 @@
     "model": "ridge",
     "feature_set": "id+v2+imd",
     "shrink": 1.0,
+    "cv_mae_baseline": 0.15046942652049652,
     "cv_mae": {
       "ridge|id+v2+imd|0.25": 0.12764398204523644,
       "ridge|id+v2+imd|0.5": 0.10949893605887782,
@@ -313,6 +314,10 @@
     "normals": "computed on training years 1997-train_end, not per CV fold",
     "cv_fill_and_winsor": "medians and 1/99% winsor limits per CV fold",
     "ci": "95% cluster bootstrap, 1000 draws (districts; years for LOYO)",
+    "trend": "0.3 x Theil-Sen line + 0.7 x mean of last 3 known years",
+    "shrink": "prediction scale factor chosen by CV on training years",
+    "holdout_history": "demo fixtures: single synthetic hold-out",
+    "imd": "synthetic IMD rain/Tmax/Tmin; normals from training years (refitted without year t in LOYO)",
     "demo": "SYNTHETIC fixtures from scripts/make_demo_artifacts.py"
   }
 }

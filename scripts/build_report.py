@@ -16,8 +16,9 @@ its source file and key) for the final row-by-row check (guide B8).
     py scripts/build_report.py --final              # also fails if any chapter is still missing
     py scripts/build_report.py --slides             # slides/deck.md -> slides/build/deck.md, same rules
 
-Formats: raw, int (thousands separator), f2, f3, f4, pct (x100, 1 decimal, %), pct_signed (+/-),
-pct_value (value already in %, 1 decimal), pct_value_signed, ci_pct, ci_f3, list (comma-separated).
+Formats: raw, int (thousands separator), f2, f3, f4, pct (x100, 1 decimal, %), pct2 (2 decimals),
+pct_signed / pct2_signed (+/-), pct_value (value already in %, 1 decimal), pct_value_signed, ci_pct,
+ci_pct2, ci_f3, list (comma-separated). A value that rounds to zero is printed without a sign.
 """
 import argparse
 import json
@@ -47,21 +48,29 @@ CHAPTERS = [
 PH = re.compile(r"\{\{\s*(\w+):([^}]+?)\s*\}\}")
 
 
+def _unsign_zero(s):
+    """'-0.0%' / '+0.00' -> '0.0%' / '0.00': a value that rounds to zero carries no sign."""
+    return s[1:] if s[:1] in "+-" and not any(c in "123456789" for c in s) else s
+
+
 def fmt(v, how):
     if v is None:
         raise ValueError("value is null")
-    if how in ("ci_pct", "ci_f3"):
+    if how in ("ci_pct", "ci_pct2", "ci_f3"):
         lo, hi = v
-        f = (lambda x: f"{100 * x:.1f}%") if how == "ci_pct" else (lambda x: f"{x:.3f}")
+        nd = 2 if how == "ci_pct2" else 1
+        f = (lambda x: _unsign_zero(f"{100 * x:.{nd}f}%")) if how != "ci_f3" else (lambda x: f"{x:.3f}")
         return f"{f(lo)} to {f(hi)}"
     if how == "list":
         return ", ".join(str(x) for x in v)
     if how == "raw":
         return str(v)
     x = float(v)
-    return {"int": lambda: f"{int(round(x)):,}", "f2": lambda: f"{x:.2f}", "f3": lambda: f"{x:.3f}",
-            "f4": lambda: f"{x:.4f}", "pct": lambda: f"{100 * x:.1f}%", "pct_signed": lambda: f"{100 * x:+.1f}%",
-            "pct_value": lambda: f"{x:.1f}%", "pct_value_signed": lambda: f"{x:+.1f}%"}[how]()
+    return _unsign_zero({
+        "int": lambda: f"{int(round(x)):,}", "f2": lambda: f"{x:.2f}", "f3": lambda: f"{x:.3f}",
+        "f4": lambda: f"{x:.4f}", "pct": lambda: f"{100 * x:.1f}%", "pct2": lambda: f"{100 * x:.2f}%",
+        "pct_signed": lambda: f"{100 * x:+.1f}%", "pct2_signed": lambda: f"{100 * x:+.2f}%",
+        "pct_value": lambda: f"{x:.1f}%", "pct_value_signed": lambda: f"{x:+.1f}%"}[how]())
 
 
 def lookup(obj, path):
