@@ -231,6 +231,9 @@ def make(out, seed=42, quick=False):
     v3_sets = {k: FEATURE_SETS[k] for k in ("id+v2+imd", "id+v2+imd+monthly")}
     cv = cv_table(train, candidates=candidates, feature_sets=v3_sets)
     best_name, best_set, best_k = min(cv, key=cv.get)
+    # trend-only baseline on the same folds (it predicts a = 0), as pipeline/06_train.py reports it
+    from core.model import FOLDS
+    cv_base = float(np.mean([train[train.crop_year.isin(v)].a.abs().mean() for _, v in FOLDS]))
     feats, K = FEATURE_SETS[best_set], best_k
 
     # ---- A9 evaluation (as pipeline/07_evaluate.py) -------------------------------------------
@@ -325,6 +328,7 @@ def make(out, seed=42, quick=False):
                "is_demo": True, "years": {"start": Y0, "end": Y1, "train_end": TRAIN_END},
                "data": log, "experiment1": exp1,
                "selection": {"model": best_name, "feature_set": best_set, "shrink": K,
+                             "cv_mae_baseline": cv_base,
                              "cv_mae": {"|".join(map(str, k)): v for k, v in cv.items()}},
                "test": headline, "ablation": ablation,
                "per_crop": groups_skill("crop"), "per_season": groups_skill("season"),
@@ -332,6 +336,11 @@ def make(out, seed=42, quick=False):
                "protocol": {"normals": "computed on training years 1997-train_end, not per CV fold",
                             "cv_fill_and_winsor": "medians and 1/99% winsor limits per CV fold",
                             "ci": "95% cluster bootstrap, 1000 draws (districts; years for LOYO)",
+                            "trend": "0.3 x Theil-Sen line + 0.7 x mean of last 3 known years",
+                            "shrink": "prediction scale factor chosen by CV on training years",
+                            "holdout_history": "demo fixtures: single synthetic hold-out",
+                            "imd": "synthetic IMD rain/Tmax/Tmin; normals from training years "
+                                   "(refitted without year t in LOYO)",
                             "demo": "SYNTHETIC fixtures from scripts/make_demo_artifacts.py"}}
     write_json(out / "metrics.json", metrics)
 
@@ -417,6 +426,7 @@ def make_insights(out, panel_ui, dailies, normals, imd_normals, bundle, meta, me
     r = sc[sc.reliable]
     insights = {"version": "1.0.0", "created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "is_demo": True, "model_version": bundle["version"], "baseline_years": [2011, 2020],
+                "artifact_release": "demo",
                 "scenarios": [{"name": nm_, "temp_delta_c": t, "rain_delta_pct": p,
                                "median_impact_pct": float(r[r.scenario == nm_].impact_pct.median()),
                                "share_out_of_range": float(r[r.scenario == nm_].out_of_range_share.mean())}

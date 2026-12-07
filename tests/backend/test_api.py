@@ -189,6 +189,6 @@ def test_contract_shapes(demo, sel):
     assert keys(demo.get("/api/research/importance")) == set(GROUPS)  # v3 adds "timing"
     assert keys(demo.get("/api/insights/summary")) == {"version", "created", "is_demo", "model_version",
                                                          "baseline_years", "scenarios", "top_vulnerable",
-                                                         "drought", "curves"}
+                                                         "drought", "curves", "artifact_release"}
     assert set(demo.get("/api/insights/vulnerability").json()[0]) >= {"rank", "state", "district", "impact_pct", "main_crop"}
     assert keys(demo.get("/api/insights/curves", params={"crop": "Rice"})) >= {"t_max"}

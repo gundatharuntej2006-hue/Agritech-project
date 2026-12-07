@@ -1,12 +1,13 @@
 {
   "version": "1.0.0",
-  "created": "2026-12-05T17:24:05+00:00",
+  "created": "2026-12-06T10:16:49+00:00",
   "is_demo": true,
   "model_version": "demo-3.0.0",
   "baseline_years": [
     2011,
     2020
   ],
+  "artifact_release": "demo",
   "scenarios": [
     {
       "name": "T+1",

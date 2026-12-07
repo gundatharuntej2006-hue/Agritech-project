@@ -35,7 +35,7 @@ The UI shows "Climate insights pending".
 | 12 | GET `/api/research/per-crop` | - | `{per_crop[], per_season[]}` each `{crop\|season, n, skill, ci}` | Research Lab, Comparison |
 | 13 | GET `/api/research/importance` | - | `{heat, water, thermal_time, cold, soil, atmosphere, timing}` (groups of `core.model.GROUPS`; `timing` since v3) | Research Lab |
 | 14 | GET `/api/research/spatial` | - | `{spatial: {district, district_subsampled, state}, loyo: {skill, ci, per_year[]}}` | Research Lab |
-| 15 | GET `/api/insights/summary` | - | insights.json (section 4.4) | Overview, Climate Risk |
+| 15 | GET `/api/insights/summary` | - | insights.json (section 4.4; plus `artifact_release`, the Role A tag it was built on) | Overview, Climate Risk |
 | 16 | GET `/api/insights/scenarios` | `state_name, district` | `[{state, district, crop, season, scenario, impact_pct, years, out_of_range_share, area_ha, reliable}]` | Simulator, Climate Risk |
 | 17 | GET `/api/insights/vulnerability` | `limit` (default 50) | `[{rank, state, district, impact_pct, n_crops, main_crop, out_of_range_share}]` | Climate Risk |
 | 18 | GET `/api/insights/curves` | `crop` | `{<feature>: {x[], effect_pct[]}}` | Crop Comparison |
