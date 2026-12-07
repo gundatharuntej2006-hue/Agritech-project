@@ -53,3 +53,22 @@ def test_unknown_placeholder_stops_build(demo_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(br, "CHAPTERS", [("chapters/x.md", "B", "X")])
     with pytest.raises(SystemExit, match="unresolved"):
         br.build(demo_dir, tmp_path / "r.md", demo=True, skip_tests=True)
+
+
+def test_list_index_beyond_data_only_tolerated_in_demo_preview(demo_dir, tmp_path, monkeypatch):
+    ch = tmp_path / "ch.md"
+    ch.write_text("{{insights:top_vulnerable.99.district}}", encoding="utf-8")
+    chapters = [(str(ch), "test", "T")]
+    r = br.build(demo_dir, tmp_path / "r.md", demo=True, skip_tests=True, chapters=chapters)
+    assert "[demo: n/a]" in r["out"].read_text(encoding="utf-8") and len(r["demo_gaps"]) == 1
+    import json as _j
+    real = tmp_path / "real"
+    import shutil
+    shutil.copytree(demo_dir, real)
+    for f in (real / "metrics.json", real / "insights" / "insights.json"):
+        d = _j.loads(f.read_text(encoding="utf-8")); d["is_demo"] = False
+        f.write_text(_j.dumps(d), encoding="utf-8")
+    monkeypatch.setattr(br, "run_tests", lambda: {"passed": 1, "failed": 0, "summary": ""})
+    with pytest.raises(SystemExit, match="IndexError"):
+        br.build(real, tmp_path / "r2.md", skip_tests=True, chapters=chapters)
+
