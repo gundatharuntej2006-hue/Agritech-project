@@ -124,7 +124,7 @@ def build(art, out, demo=False, final=False, skip_tests=False, chapters=None, ti
         if sources["tests"]["failed"] and not demo:
             sys.exit(f"refusing: tests fail ({sources['tests']['summary']})")
 
-    parts, missing, trace, errors = [], [], [], []
+    parts, missing, trace, errors, demo_gaps = [], [], [], [], []
     for rel, owner, title in (chapters or CHAPTERS):
         f = ROOT / "report" / rel
         if not f.exists():
@@ -139,6 +139,13 @@ def build(art, out, demo=False, final=False, skip_tests=False, chapters=None, ti
             how = how or "raw"
             try:
                 v = fmt(lookup(sources[src], path), how)
+            except IndexError as e:
+                # the 3-district demo cannot fill e.g. a top-10 table; only a layout preview may skip it
+                if is_demo and demo:
+                    demo_gaps.append(f"{rel}: {src}:{spec}")
+                    return "[demo: n/a]"
+                errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> IndexError: {e}")
+                return f"**[?? {src}:{spec}]**"
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> {type(e).__name__}: {e}")
                 return f"**[?? {src}:{spec}]**"
@@ -167,7 +174,7 @@ def build(art, out, demo=False, final=False, skip_tests=False, chapters=None, ti
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(head) + "\n" + "\n".join(parts) + "\n".join(tbl) + "\n", encoding="utf-8")
     return {"out": out, "numbers": len(trace), "missing": missing, "audit": sources["audit"],
-            "tests": sources["tests"], "demo": bool(is_demo)}
+            "tests": sources["tests"], "demo": bool(is_demo), "demo_gaps": demo_gaps}
 
 
 def main(argv=None):
@@ -187,6 +194,8 @@ def main(argv=None):
           f"{r['audit']['failed']} failed; tests {r['tests']['passed']} passed")
     for c in r["missing"]:
         print(f"  pending: {c}")
+    if r["demo_gaps"]:
+        print(f"  {len(r['demo_gaps'])} list entries beyond the demo data shown as [demo: n/a]")
     return 0
 
 
