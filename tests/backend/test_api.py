@@ -192,3 +192,9 @@ def test_contract_shapes(demo, sel):
                                                          "drought", "curves", "artifact_release"}
     assert set(demo.get("/api/insights/vulnerability").json()[0]) >= {"rank", "state", "district", "impact_pct", "main_crop"}
     assert keys(demo.get("/api/insights/curves", params={"crop": "Rice"})) >= {"t_max"}
+
+
+def test_simulate_rejects_unknown_fields(demo, sel):
+    r = demo.post("/api/simulate", json={**sel, "dt": 2})   # typo for temp_delta_c
+    assert r.status_code == 422
+
