@@ -227,8 +227,10 @@ def make(out, seed=42, quick=False):
                   "corr_a_p_anom_NovY-1_MarY": float(w.a.corr(w.p_prev))}
 
     train = panel[panel.crop_year <= TRAIN_END]
-    # the demo only offers the v3 IMD feature sets, so every consumer exercises the IMD path
-    v3_sets = {k: FEATURE_SETS[k] for k in ("id+v2+imd", "id+v2+imd+monthly")}
+    # the demo uses the released model's feature set (artifacts-v1.2: id+v2+imd+monthly), so every
+    # consumer exercises the IMD and monthly-timing paths and every metrics key (e.g. importance.timing)
+    # is filled exactly as in the real release
+    v3_sets = {k: FEATURE_SETS[k] for k in ("id+v2+imd+monthly",)}
     cv = cv_table(train, candidates=candidates, feature_sets=v3_sets)
     best_name, best_set, best_k = min(cv, key=cv.get)
     # trend-only baseline on the same folds (it predicts a = 0), as pipeline/06_train.py reports it

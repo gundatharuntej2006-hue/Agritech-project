@@ -34,15 +34,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 # (file relative to report/, owner, heading used while the chapter is missing) - guide B8 table
 CHAPTERS = [
     ("chapters/00_abstract.md", "B drafts, all review", "Abstract"),
-    ("chapters/01_introduction.md", "B", "1 Introduction"),
-    ("chapters/02_literature_survey.md", "B", "2 Literature survey"),
-    ("chapters/03_problem_statement.md", "B", "3 Problem statement and objectives"),
-    ("chapters/04_methodology.md", "A (Atul)", "4 Methodology"),
+    ("chapters/01_introduction.md", "B", "1. Introduction"),
+    ("chapters/02_literature_survey.md", "B", "2. Literature survey"),
+    ("chapters/03_problem_statement.md", "B", "3. Problem statement and objectives"),
+    ("chapters/04_methodology.md", "A (Atul)", "4. Methodology"),
     ("chapters/05_1_model_results.md", "A (Atul)", "5.1 Model results"),
     ("chapters/05_2_climate_impact.md", "C (Ritika)", "5.2 Climate impact results"),
     ("chapters/05_3_software_and_tests.md", "B (backend) + D (interface)", "5.3 Software and tests"),
     ("chapters/05_3_user_interface.md", "D (Kunal)", "5.3 User interface"),
-    ("chapters/06_outcomes.md", "C leads, all agree", "6 Outcomes and remaining work"),
+    ("chapters/06_outcomes.md", "C leads, all agree", "6. Outcomes and remaining work"),
     ("chapters/references.md", "B", "References"),
 ]
 PH = re.compile(r"\{\{\s*(\w+):([^}]+?)\s*\}\}")
@@ -133,11 +133,11 @@ def build(art, out, demo=False, final=False, skip_tests=False, chapters=None, ti
             sys.exit(f"refusing: tests fail ({sources['tests']['summary']})")
 
     parts, missing, trace, errors, demo_gaps = [], [], [], [], []
-    for rel, owner, title in (chapters or CHAPTERS):
+    for rel, owner, heading in (chapters or CHAPTERS):
         f = ROOT / "report" / rel
         if not f.exists():
-            missing.append(f"{title} ({owner})")
-            parts.append(f"## {title}\n\n> PENDING - chapter not delivered yet (writer: {owner}).\n")
+            missing.append(f"{heading} ({owner})")
+            parts.append(f"## {heading}\n\n> PENDING - chapter not delivered yet (writer: {owner}).\n")
             continue
         text = f.read_text(encoding="utf-8")
 

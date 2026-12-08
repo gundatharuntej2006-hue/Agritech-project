@@ -1,4 +1,4 @@
-## 1 Introduction
+## 1. Introduction
 
 <!-- Writer: Role B (Tharun). Source: literature (Chapter 2, references.md). No results here. -->
 

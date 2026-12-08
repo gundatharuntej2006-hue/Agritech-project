@@ -116,6 +116,11 @@ def test_demo_model_is_v3(demo_dir):
     """The demo uses the v3 contract: IMD + timing features, Shrunk model, IMD_* daily columns."""
     b = joblib.load(demo_dir / "model.joblib")
     assert any(f.startswith("imd_") for f in b["features"]) and hasattr(b["model"], "k")
+    from core.model import FMON                       # same feature set as artifacts-v1.2
+    assert set(FMON) <= set(b["features"])
+    m = json.loads((demo_dir / "metrics.json").read_text(encoding="utf-8"))
+    assert m["selection"]["feature_set"] == "id+v2+imd+monthly"
+    assert all(v is not None for v in m["importance"].values())   # e.g. timing, cited in Ch. 5.1
     assert {"IMD_rain", "IMD_tmax", "IMD_tmin"} <= set(pd.read_parquet(demo_dir / "daily" / "0.parquet").columns)
 
 
