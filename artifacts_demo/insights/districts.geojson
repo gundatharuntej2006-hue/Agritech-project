@@ -35,9 +35,9 @@
         "state": "Karnataka",
         "district": "Mandya",
         "point_id": 0,
-        "impact_pct": -30.91586802801625,
+        "impact_pct": -41.87770189179479,
         "rank": 1,
-        "skill": 0.32953427473049857
+        "skill": 0.4356556407178511
       }
     },
     {
@@ -73,9 +73,9 @@
         "state": "Karnataka",
         "district": "Mysuru",
         "point_id": 1,
-        "impact_pct": -26.9030848248028,
+        "impact_pct": -35.85003327571871,
         "rank": 2,
-        "skill": 0.16030187994515188
+        "skill": 0.03496062602977856
       }
     },
     {
@@ -111,9 +111,9 @@
         "state": "Maharashtra",
         "district": "Pune",
         "point_id": 2,
-        "impact_pct": -19.550802385933977,
+        "impact_pct": -25.29765283026019,
         "rank": 3,
-        "skill": 0.4014876987342697
+        "skill": 0.3655482393792766
       }
     }
   ]

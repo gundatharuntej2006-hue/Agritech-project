@@ -1,4 +1,4 @@
-## 2 Literature survey
+## 2. Literature survey
 
 <!-- Writer: Role B (Tharun). Cited papers only; reference numbers point to references.md.
      Before submission: open every reference and confirm authors, year, volume and pages. -->

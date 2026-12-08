@@ -40,6 +40,7 @@ def test_demo_preview_fills_and_traces(demo_dir, tmp_path):
     text = r["out"].read_text(encoding="utf-8")
     m = json.loads((demo_dir / "metrics.json").read_text(encoding="utf-8"))
     assert "{{" not in text and "DEMO LAYOUT PREVIEW" in text and r["numbers"] > 10
+    assert "# ML-Based Weather Impact Analysis for Agriculture" in text   # title block (loop must not shadow it)
     assert br.fmt(m["test"]["skill"], "pct2") in text and "number trace" in text
 
 

@@ -1,4 +1,4 @@
-## 3 Problem statement and objectives
+## 3. Problem statement and objectives
 
 <!-- Writer: Role B (Tharun). Source: Build Guide v2.1, Section 1.1. -->
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "created": "2026-12-06T10:16:49+00:00",
+  "created": "2026-12-08T06:03:22+00:00",
   "is_demo": true,
   "model_version": "demo-3.0.0",
   "baseline_years": [
@@ -13,55 +13,55 @@
       "name": "T+1",
       "temp_delta_c": 1,
       "rain_delta_pct": 0,
-      "median_impact_pct": -8.29660473884021,
-      "share_out_of_range": 0.8333333333333334
+      "median_impact_pct": -10.499707168764635,
+      "share_out_of_range": 0.8222222222222223
     },
     {
       "name": "T+2",
       "temp_delta_c": 2,
       "rain_delta_pct": 0,
-      "median_impact_pct": -22.281581414680737,
-      "share_out_of_range": 0.9888888888888889
+      "median_impact_pct": -28.59616743436485,
+      "share_out_of_range": 0.9777777777777779
     },
     {
       "name": "P-20",
       "temp_delta_c": 0,
       "rain_delta_pct": -20,
-      "median_impact_pct": -2.2956608370972686,
-      "share_out_of_range": 0.23333333333333334
+      "median_impact_pct": -7.584435543241339,
+      "share_out_of_range": 0.3444444444444444
     },
     {
       "name": "P+20",
       "temp_delta_c": 0,
       "rain_delta_pct": 20,
-      "median_impact_pct": 2.227283172315764,
-      "share_out_of_range": 0.26666666666666666
+      "median_impact_pct": 7.302786055934274,
+      "share_out_of_range": 0.37777777777777777
     },
     {
       "name": "T+2,P-20",
       "temp_delta_c": 2,
       "rain_delta_pct": -20,
-      "median_impact_pct": -25.122781768181984,
-      "share_out_of_range": 0.9888888888888889
+      "median_impact_pct": -30.578209988781555,
+      "share_out_of_range": 0.9777777777777779
     }
   ],
   "top_vulnerable": [
     {
       "state": "Karnataka",
       "district": "Mandya",
-      "impact_pct": -30.91586802801625,
+      "impact_pct": -41.87770189179479,
       "main_crop": "Rice"
     },
     {
       "state": "Karnataka",
       "district": "Mysuru",
-      "impact_pct": -26.9030848248028,
+      "impact_pct": -35.85003327571871,
       "main_crop": "Rice"
     },
     {
       "state": "Maharashtra",
       "district": "Pune",
-      "impact_pct": -19.550802385933977,
+      "impact_pct": -25.29765283026019,
       "main_crop": "Rice"
     }
   ],
@@ -72,15 +72,15 @@
       2014,
       2015
     ],
-    "skill_drought": 0.6097854043633538,
+    "skill_drought": 0.6030375764556004,
     "ci_drought": [
-      0.3764682573393594,
-      0.7227647397754402
+      0.41574532053013424,
+      0.7152411225610285
     ],
-    "skill_normal": 0.3711360233619998,
+    "skill_normal": 0.3894934360782256,
     "ci_normal": [
-      0.17731725106008678,
-      0.5023845020733806
+      0.19677635974527521,
+      0.5139217024885041
     ],
     "shortfall_hit_rate": 0.9523809523809523
   },
