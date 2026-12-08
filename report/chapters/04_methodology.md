@@ -8,10 +8,10 @@
 
 | Source | What we use | Resolution |
 | --- | --- | --- |
-| DES district-wise crop statistics (India Data Portal APY file) | Area (ha) and production (t) by state, district, crop, season and crop year, {{metrics:years.start}}–{{metrics:years.end}} | District |
-| NASA POWER daily | Mean, maximum and minimum temperature, corrected precipitation, relative humidity, wind speed, solar radiation, root-zone soil wetness | Point at the district centroid |
-| IMD gridded daily data | Rainfall (0.25°) and maximum and minimum temperature (1°) | Averaged over each district polygon |
-| GADM 4.1 | District boundaries and centroids | District |
+| DES district-wise crop statistics (India Data Portal APY file) [16] | Area (ha) and production (t) by state, district, crop, season and crop year, {{metrics:years.start}}–{{metrics:years.end}} | District |
+| NASA POWER daily [15] | Mean, maximum and minimum temperature, corrected precipitation, relative humidity, wind speed, solar radiation, root-zone soil wetness | Point at the district centroid |
+| IMD gridded daily data [7], [8], [25] | Rainfall (0.25°) and maximum and minimum temperature (1°) | Averaged over each district polygon |
+| GADM 4.1 [17] | District boundaries and centroids | District |
 
 Yield is production divided by area (t/ha). All thresholds live in one configuration file, so every
 script uses the same values.
@@ -56,7 +56,7 @@ For every district, season and year we summarise the daily weather in the season
   range; total rain; rainy days (≥ 1 mm); heavy-rain days (≥ 50 mm); longest dry spell; variability of
   monthly rain; growing degree days (base 10 °C, capped at 30 °C); extreme degree days above 30 °C; heat
   days (maximum > 35 °C); cold nights (minimum < 10 °C); humidity; wind; solar radiation; FAO-56
-  reference evapotranspiration; water balance (rain minus evapotranspiration); and soil wetness.
+  reference evapotranspiration [1]; water balance (rain minus evapotranspiration); and soil wetness.
 - **IMD (11 features):** total rain, rainy days (≥ 2.5 mm), heavy-rain days (≥ 64.5 mm), longest dry
   spell, rain variability, mean maximum and minimum temperature, extreme degree days above 30 °C, heat
   days, and rain and temperature departures. IMD rain is the mean of all grid cells inside the district
@@ -76,11 +76,12 @@ learn, for example, that rice and wheat react differently to the same heat.
 
 **Why two stages.** Raw yield is dominated by which district and crop a record belongs to and by slow
 technological change. A model that predicts raw yield scores a high R² without learning anything about
-weather (Experiment 1, Section 5.1). We therefore separate the trend from the weather signal.
+weather (Experiment 1, Section 5.1). We therefore separate the trend from the weather signal, as is standard in statistical crop–climate
+studies [3].
 
 **Stage 1: trend.** For each series and year t, the expected yield is
 
-  trend(t) = 0.3 × Theil–Sen line through the earlier years + 0.7 × mean of the last 3 known years,
+  trend(t) = 0.3 × Theil–Sen line [9], [10] through the earlier years + 0.7 × mean of the last 3 known years,
 
 with the line limited to 0.3–3 times the series mean. Only years before t are used: the trend is
 *rolling-origin*, so it never sees the year it predicts. A trend needs at least 5 earlier years, so the
@@ -91,12 +92,12 @@ and earlier years only.
 model predicts â from the weather features. The estimated yield is ŷ = trend × exp(â). The trend-only
 baseline is â = 0.
 
-**Candidates and selection.** We compared ridge regression, a random forest and gradient boosting with an
-absolute-error loss on five feature sets. The sets ran from 19 POWER features up to POWER + IMD + timing
+**Candidates and selection.** We compared ridge regression [20], a random forest [19] and gradient boosting [22] with
+an absolute-error loss (scikit-learn [13]) on five feature sets. The sets ran from 19 POWER features up to POWER + IMD + timing
 with the crop, season and state codes. Because the weather signal is weak, predictions are also
 multiplied by a shrink factor k ∈ {0.25, 0.5, 0.75, 1}. Shrinking predictions towards zero lowers the
 error when much of what a model learns is noise. Every combination was scored by time-ordered
-cross-validation with three expanding folds (train to 2006 and test 2007–09; to 2009 and test 2010–12;
+cross-validation [11] with three expanding folds (train to 2006 and test 2007–09; to 2009 and test 2010–12;
 to 2012 and test 2013–15). Missing values were filled with fold medians, and the target was winsorised at
 the fold's 1st and 99th percentiles. The combination with the lowest mean absolute error was chosen:
 a **random forest** (`{{metrics:selection.model}}`) on feature set `{{metrics:selection.feature_set}}` with
@@ -113,7 +114,7 @@ k = {{metrics:selection.shrink}}. It was then refitted on all training years.
 - **Skill.** skill = 1 − MAE(model) / MAE(trend only), measured on the log anomaly. A positive skill means
   the weather model is closer to the observed yield than the trend alone. Skill is a relative error
   reduction, not the share of variance explained; for that we report the anomaly R².
-- **Confidence intervals.** {{metrics:protocol.ci}}. Resampling whole districts respects the correlation
+- **Confidence intervals.** {{metrics:protocol.ci}} [18]. Resampling whole districts respects the correlation
   between crops and years within a district.
 - **Reliable crops.** A crop counts as reliable when the lower end of its interval is above zero. Only
   reliable crops enter the climate scenarios (Section 5.2).
