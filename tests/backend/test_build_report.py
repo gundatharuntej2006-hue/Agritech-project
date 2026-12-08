@@ -60,21 +60,30 @@ def test_unknown_placeholder_stops_build(demo_dir, tmp_path, monkeypatch):
         br.build(demo_dir, tmp_path / "r.md", demo=True, skip_tests=True)
 
 
-def test_list_index_beyond_data_only_tolerated_in_demo_preview(demo_dir, tmp_path, monkeypatch):
-    ch = tmp_path / "ch.md"
-    ch.write_text("{{insights:top_vulnerable.99.district}} {{metrics:per_crop[crop=Maize].skill:pct2}}",
-                  encoding="utf-8")
-    chapters = [(str(ch), "test", "T")]
-    r = br.build(demo_dir, tmp_path / "r.md", demo=True, skip_tests=True, chapters=chapters)
-    assert "[demo: n/a]" in r["out"].read_text(encoding="utf-8") and len(r["demo_gaps"]) == 2
+def test_missing_or_null_values_only_tolerated_in_demo_preview(demo_dir, tmp_path, monkeypatch):
+    """Rows the small demo lacks (top-10, Maize) and null values show as [demo: n/a] in a --demo
+    preview; the same placeholders stop a real build."""
     import json as _j
-    real = tmp_path / "real"
     import shutil
-    shutil.copytree(demo_dir, real)
-    for f in (real / "metrics.json", real / "insights" / "insights.json"):
-        d = _j.loads(f.read_text(encoding="utf-8")); d["is_demo"] = False
-        f.write_text(_j.dumps(d), encoding="utf-8")
-    monkeypatch.setattr(br, "run_tests", lambda: {"passed": 1, "failed": 0, "summary": ""})
-    with pytest.raises(SystemExit, match="NotInData"):
-        br.build(real, tmp_path / "r2.md", skip_tests=True, chapters=chapters)
+    ch = tmp_path / "ch.md"
+    ch.write_text("{{insights:top_vulnerable.99.district}} {{metrics:per_crop[crop=Maize].skill:pct2}} "
+                  "{{metrics:importance.timing:f4}}", encoding="utf-8")
+    chapters = [(str(ch), "test", "T")]
 
+    def copy(name, is_demo):
+        d = tmp_path / name
+        shutil.copytree(demo_dir, d)
+        for f in (d / "metrics.json", d / "insights" / "insights.json"):
+            j = _j.loads(f.read_text(encoding="utf-8")); j["is_demo"] = is_demo
+            if f.name == "metrics.json":
+                j["importance"]["timing"] = None
+            f.write_text(_j.dumps(j), encoding="utf-8")
+        return d
+
+    r = br.build(copy("dm", True), tmp_path / "r.md", demo=True, skip_tests=True, chapters=chapters)
+    assert r["out"].read_text(encoding="utf-8").count("[demo: n/a]") == 3 and len(r["demo_gaps"]) == 3
+
+    monkeypatch.setattr(br, "run_tests", lambda: {"passed": 1, "failed": 0, "summary": ""})
+    with pytest.raises(SystemExit) as e:
+        br.build(copy("real", False), tmp_path / "r2.md", skip_tests=True, chapters=chapters)
+    assert "NotInData" in str(e.value) and "NullValue" in str(e.value)
