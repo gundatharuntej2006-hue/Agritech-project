@@ -53,9 +53,13 @@ def _unsign_zero(s):
     return s[1:] if s[:1] in "+-" and not any(c in "123456789" for c in s) else s
 
 
+class NullValue(ValueError):
+    """The key exists but its value is null (e.g. an importance group the model does not use)."""
+
+
 def fmt(v, how):
     if v is None:
-        raise ValueError("value is null")
+        raise NullValue("value is null")
     if how in ("ci_pct", "ci_pct2", "ci_f3"):
         lo, hi = v
         nd = 2 if how == "ci_pct2" else 1
@@ -147,12 +151,13 @@ def build(art, out, demo=False, final=False, skip_tests=False, chapters=None, ti
             how = how or "raw"
             try:
                 v = fmt(lookup(sources[src], path), how)
-            except NotInData as e:
-                # the small demo cannot fill e.g. a top-10 table or Maize rows; only a layout preview may skip it
+            except (NotInData, NullValue) as e:
+                # the small demo cannot fill e.g. a top-10 table, Maize rows or a null group; only a layout
+                # preview may skip it - real artefacts still refuse
                 if is_demo and demo:
                     demo_gaps.append(f"{rel}: {src}:{spec}")
                     return "[demo: n/a]"
-                errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> NotInData: {e}")
+                errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> {type(e).__name__}: {e}")
                 return f"**[?? {src}:{spec}]**"
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> {type(e).__name__}: {e}")
