@@ -61,12 +61,15 @@ def test_drought_uses_kharif_loyo_and_bootstraps_by_year(tmp_path, monkeypatch):
 
 def test_exported_drought_skill_matches_shared_skill():
     output = ARTIFACTS / "insights" / "drought.json"
+    predictions_path = ARTIFACTS / "loyo_predictions.parquet"
     if not output.is_file():
         pytest.skip("Role C's drought artefact has not been built")
+    if not predictions_path.is_file():
+        pytest.skip("The shared LOYO predictions are missing")
 
     from core.model import skill
 
-    predictions = pd.read_parquet(ARTIFACTS / "loyo_predictions.parquet")
+    predictions = pd.read_parquet(predictions_path)
     cohort = predictions.loc[
         predictions["season"].eq("Kharif") & predictions["crop_year"].isin(drought.DROUGHT_YEARS)
     ]

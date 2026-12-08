@@ -6,7 +6,7 @@ This analysis uses the `artifacts-v1.2` release.
 
 We compare five changes to daily weather observed during the 2011–2020 crop years. The scenarios add 1 °C or 2 °C to daily minimum, mean and maximum temperatures, change daily precipitation by −20% or +20%, or combine +2 °C with −20% precipitation. The scenarios apply these shifts to NASA POWER and to the IMD daily observations used by the selected model. For each district, crop, season and year, the trained model predicts a log yield anomaly from the observed weather and again from the perturbed weather. Both runs recompute the model's seasonal and monthly inputs using the same training-period weather normals. The yield impact in percent is `100 × [exp(a_scenario − a_observed) − 1]`. The same underlying yield trend applies to both predictions and cancels in the comparison.
 
-Regional warming motivates the temperature sensitivity tests. The magnitudes are uniform changes to historical weather, chosen for comparison. The resulting yield changes describe how the fitted model responds to those perturbations. [IPCC AR6 regional fact sheet for Asia](https://www.ipcc.ch/report/ar6/wg1/downloads/factsheets/IPCC_AR6_WGI_Regional_Fact_Sheet_Asia.pdf)
+Regional warming motivates the temperature sensitivity tests [26]. The magnitudes are uniform changes to historical weather, chosen for comparison. The resulting yield changes describe how the fitted model responds to those perturbations.
 
 | Scenario | Median impact across reliable district–crop–season groups (%) | Mean share outside the training range |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ The first three districts in the ranking are in Tamil Nadu, and rice is the main
 
 The response curves use only crops with positive hold-out skill at the lower confidence bound. Figure 6 shows selected heat and rainfall features from the fitted model. For each crop and feature, the curve averages predictions as that feature varies over its 5th to 95th percentile range, with the other model inputs held at their sampled values. The resulting percentage effects are centered on the mean predicted log anomaly across the grid. If the model uses weather features alone, crop curves reflect the common fitted function evaluated over each crop's weather range and sampled conditions.
 
-Research on wheat in northern India linked exposure above 34 °C to faster senescence. Controlled experiments in rice found that heat during flowering reduced spikelet fertility in the cultivars studied. Those studies measure temperature exposure at specific growth stages. The seasonal response curves describe the fitted relationship at district scale. Their temperature axis differs from the short, growth-stage-specific exposures studied in the literature. [Wheat senescence study](https://www.nature.com/articles/nclimate1356) · [Rice spikelet fertility study](https://academic.oup.com/jxb/article/58/7/1627/512931)
+Research on wheat in northern India linked exposure above 34 °C to faster senescence [5]. Controlled experiments in rice found that heat during flowering reduced spikelet fertility in the cultivars studied [27]. Those studies measure temperature exposure at specific growth stages. The seasonal response curves describe the fitted relationship at district scale. Their temperature axis differs from the short, growth-stage-specific exposures studied in the literature.
 
 The rice, maize and groundnut curves are nearly flat across their plotted ranges. All three end slightly below where they start, and their variation is small compared with the scenario effects in Figure 4. Each curve varies one feature while holding the other inputs fixed, including the IMD and monthly features. The weather scenarios shift daily weather and recompute those features together.
 
@@ -55,7 +55,7 @@ The rice, maize and groundnut curves are nearly flat across their plotted ranges
 
 ### Drought-year skill
 
-Compare Kharif leave-one-year-out predictions in the four designated monsoon drought years with the remaining evaluation years. The drought grouping uses national monsoon conditions. Individual districts can therefore have different local rainfall conditions within each group. Bootstrap confidence intervals by crop year and interpret the drought interval in light of the four available drought-year clusters. The shortfall hit rate is the fraction of observed Kharif losses of at least 20% below trend for which the model predicted a negative yield anomaly. [IMD monsoon records](https://imdpune.gov.in/cmpg/lrf/LRF_Veri_89-2021.html) · [RBI review of monsoon performance](https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=18289)
+Compare Kharif leave-one-year-out predictions in the four monsoon drought years identified in the RBI Bulletin [29] with the remaining evaluation years. The grouping uses national conditions recorded by the IMD [28]. Individual districts can therefore have different local rainfall conditions within each group. Bootstrap confidence intervals by crop year and interpret the drought interval in light of the four available drought-year clusters. The shortfall hit rate is the fraction of observed Kharif losses of at least 20% below trend for which the model predicted a negative yield anomaly.
 
 | Measure | Value | 95% confidence interval |
 | --- | --- | --- |
