@@ -40,7 +40,7 @@ Notes: Introduce the team in role order; each person presents their own part.
 
 ## Slide 2 - The problem: how much does the weather change a district's harvest?
 
-- Most of the change in a district's yield over 25 years is technology - varieties, irrigation, inputs.
+- Most of the change in a district's yield over two decades is technology - varieties, irrigation, inputs.
 - Only the deviation from that trend carries the weather signal - and that is what tells us exposure to
   a warmer, drier climate.
 - **Question:** given the weather a season actually had, how much better can we estimate yield than the
@@ -53,7 +53,7 @@ develops next. Keep to 60 seconds.
 
 ---
 
-## Slide 3 - Data: {{metrics:data.series_ge_min_years:int}} district-crop-season records
+## Slide 3 - Data: {{metrics:data.series_ge_min_years:int}} district-crop-season-year records
 
 - Crop statistics: DES / Ministry of Agriculture district-wise area, production and yield,
   {{metrics:years.start}}-{{metrics:years.end}}.
@@ -63,7 +63,7 @@ develops next. Keep to 60 seconds.
   {{metrics:data.states:int}} states/UTs, {{metrics:data.series:int}} district-crop-season series.
 - Data funnel from {{metrics:data.raw:int}} raw records - every step is logged and audited.
 
-Notes: Figure: data funnel bar chart from filter_log.json (Role D). Mention that crops reported in bales or
+Notes: Figure: fig1_funnel.png (data funnel from filter_log.json, Role D). Mention that crops reported in bales or
 nuts are excluded and every district name match was checked by hand.
 
 ---
@@ -202,7 +202,7 @@ result. Show the audit output in the terminal if time allows.
 
 - Weather at one point per district (POWER) and district-area averages (IMD); no irrigation data.
 - Reporting noise in district statistics; districts dropped by boundary changes.
-- A single hold-out window ({{metrics:years.train_end}} onwards); scenario impacts are model estimates
+- A single hold-out window (the years after {{metrics:years.train_end}}); scenario impacts are model estimates
   from historical weather-yield relations, not forecasts.
 - Next steps: irrigation share, sowing-date information, finer weather data, more recent years.
 

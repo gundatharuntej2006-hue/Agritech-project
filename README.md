@@ -101,7 +101,12 @@ audited artefacts, appends a number-trace table, and refuses demo data, a failin
 py scripts/build_report.py artifacts_demo --demo --skip-tests   # layout preview -> report/build/report_DEMO.md
 py scripts/build_report.py --final                             # submission -> report/build/report.md
 py scripts/build_report.py --slides                            # slides/deck.md -> slides/build/deck.md
+py scripts/export_report.py                                    # -> report.docx, report.pdf (Word), deck.pptx
 ```
+
+`export_report.py` only changes the layout. It needs pandoc (`pip install pypandoc_binary` is enough) and, for
+the PDF, Microsoft Word. It leaves out the number-trace appendix, which stays in `report.md` for the row-by-row
+check. The `.pptx` is a text draft with the figures named in the speaker notes; Role D applies the template.
 
 Viva notes for Role B: [report/viva_role_b.md](report/viva_role_b.md).
 

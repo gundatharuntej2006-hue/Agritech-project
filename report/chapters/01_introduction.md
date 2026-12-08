@@ -12,7 +12,7 @@ Planners therefore need to know **which crops and which districts lose the most 
 warmer or drier**, not just national averages.
 
 District yield statistics, however, mix two very different signals. Most of the change in a district's
-yield over 25 years comes from technology: new varieties, irrigation, fertiliser and mechanisation. Only
+yield over two decades comes from technology: new varieties, irrigation, fertiliser and mechanisation. Only
 the year-to-year deviation around that trend carries the weather signal. A model that predicts the yield
 *level* directly can look very accurate simply because it learns where high-yield districts are, while
 saying little about weather [3]. This project is built around separating the two signals and measuring

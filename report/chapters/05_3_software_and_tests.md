@@ -7,16 +7,13 @@
 
 The system has three layers connected only through files with a fixed format (the *artefact contract*):
 
-```
-Role A pipeline (pipeline/01-08, core/)  --->  artifacts/            model.joblib, metrics.json, panel_ui.parquet,
-                                                                     test/loyo predictions, normals, imd_normals,
-                                                                     feature_meta.json, filter_log.json, daily/
-Role C insights (insights/01-05)         --->  artifacts/insights/   insights.json, scenarios, vulnerability,
-                                                                     response curves, drought, districts.geojson
-FastAPI backend (backend/)   reads both, serves 18 JSON endpoints under /api
-React frontend (frontend/)   calls the API only; never computes or stores a result
-scripts/audit.py             recomputes every reported number from the raw prediction files
-```
+| Layer | Code | Writes or does |
+|---|---|---|
+| Role A pipeline | `pipeline/01-08`, `core/` | `artifacts/`: model.joblib, metrics.json, panel_ui.parquet, test and LOYO predictions, normals, imd_normals, feature_meta.json, filter_log.json, daily/ |
+| Role C insights | `insights/01-05` | `artifacts/insights/`: insights.json, scenarios, vulnerability, response curves, drought, districts.geojson |
+| FastAPI backend | `backend/` | reads both; serves the 18 JSON endpoints of the API contract under /api, plus an operator reload |
+| React frontend | `frontend/` | calls the API only; never computes or stores a result |
+| Audit | `scripts/audit.py` | recomputes every reported number from the raw prediction files |
 
 Feature engineering lives in one shared package, `core/`, used both by the training pipeline and by
 the API's what-if simulator. The simulator therefore cannot drift from the model: with a zero weather
@@ -67,7 +64,7 @@ Automated tests run with `pytest` (core, backend and insights) and Vitest (front
   filter step that increases, a stale `model_version`, wrong drought skill, wrong vulnerability head)
   must each be caught by the audit.
 
-On the final artefacts the test suite reports {{tests:passed}} passed tests. GitHub Actions runs all
+On the final artefacts the pytest suite reports {{tests:passed}} passed tests. GitHub Actions runs all
 tests, the audit on the demo fixtures and the frontend tests on every pull request.
 
 ### 5.3.5 Independent audit
