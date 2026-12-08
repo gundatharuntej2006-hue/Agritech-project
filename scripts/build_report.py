@@ -73,6 +73,10 @@ def fmt(v, how):
         "pct_value": lambda: f"{x:.1f}%", "pct_value_signed": lambda: f"{x:+.1f}%"}[how]())
 
 
+class NotInData(LookupError):
+    """A list entry the data does not contain (index past the end, or a selector with no match)."""
+
+
 def lookup(obj, path):
     """a.b.0.c and list selectors like scenarios[name=T+2,P-20].median_impact_pct"""
     for part in re.findall(r"[^.\[]+(?:\[[^\]]*\])?", path):
@@ -80,10 +84,14 @@ def lookup(obj, path):
         if m:
             key, k, want = m.groups()
             hits = [d for d in obj[key] if str(d.get(k)) == want]
-            if len(hits) != 1:
+            if not hits:
+                raise NotInData(f"{key}[{k}={want}] matched 0 entries")
+            if len(hits) > 1:
                 raise KeyError(f"{key}[{k}={want}] matched {len(hits)} entries")
             obj = hits[0]
         elif isinstance(obj, list):
+            if int(part) >= len(obj):
+                raise NotInData(f"index {part} but the list has {len(obj)} entries")
             obj = obj[int(part)]
         else:
             obj = obj[part]
@@ -139,12 +147,12 @@ def build(art, out, demo=False, final=False, skip_tests=False, chapters=None, ti
             how = how or "raw"
             try:
                 v = fmt(lookup(sources[src], path), how)
-            except IndexError as e:
-                # the 3-district demo cannot fill e.g. a top-10 table; only a layout preview may skip it
+            except NotInData as e:
+                # the small demo cannot fill e.g. a top-10 table or Maize rows; only a layout preview may skip it
                 if is_demo and demo:
                     demo_gaps.append(f"{rel}: {src}:{spec}")
                     return "[demo: n/a]"
-                errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> IndexError: {e}")
+                errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> NotInData: {e}")
                 return f"**[?? {src}:{spec}]**"
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{rel}: {{{{{src}:{spec}}}}} -> {type(e).__name__}: {e}")

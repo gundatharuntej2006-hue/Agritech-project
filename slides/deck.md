@@ -68,43 +68,40 @@ nuts are excluded and every district name match was checked by hand.
 
 ---
 
+<!-- Slides 4-7: Atul's final text (slides/role_a_slides_4-7.md on the atul branch). -->
+
 ## Slide 4 - Why direct regression misleads (Experiment 1) - Atul
 
-<!-- Draft by B from metrics.json experiment1 - Atul to confirm wording. -->
-
-- Predicting raw yield looks excellent: R² {{metrics:experiment1.identity_weather.r2:f3}} with district, crop and weather inputs.
-- But a model that only knows each series' average yield already reaches R² {{metrics:experiment1.series_mean.r2:f3}},
-  and identity alone {{metrics:experiment1.identity_only.r2:f3}} - the high score measures *which* district and crop, not weather.
+- Predicting raw yield looks excellent: R² {{metrics:experiment1.identity_weather.r2:f3}} with crop, season and state codes plus weather.
+- But each series' own average yield already reaches R² {{metrics:experiment1.series_mean.r2:f3}},
+  and the codes alone {{metrics:experiment1.identity_only.r2:f3}} - the high score measures *which* district and crop, not weather.
 - So we measure weather against each series' own trend, on {{metrics:experiment1.rows:int}} hold-out records.
 
-Notes: This is the reason for the two-stage design on the next slide.
+Notes: Adding weather does not beat the plain series average. That is why we use the two-stage design.
 
 ---
 
 ## Slide 5 - Two-stage method and features - Atul
 
-<!-- Draft by B from metrics.json protocol/selection - Atul to confirm. -->
-
-- **Stage 1 - trend:** {{metrics:protocol.trend}}, using only earlier years.
+- **Stage 1 - trend:** 0.3 × Theil-Sen line + 0.7 × mean of the last 3 years, using only earlier years.
 - **Stage 2 - weather anomaly:** model predicts ln(yield / trend) from seasonal weather; ŷ = trend × exp(â).
-- Feature groups: heat, cold, water, thermal time, soil, atmosphere, timing - NASA POWER and IMD gridded data,
-  as departures from training-period normals.
-- Selected by time-ordered CV: **{{metrics:selection.model}}**, feature set `{{metrics:selection.feature_set}}`,
-  prediction shrink {{metrics:selection.shrink}}.
+- Inputs: NASA POWER and IMD gridded weather, monthly timing of rain and heat, crop/season/state codes;
+  anomalies are departures from training-period normals.
+- Chosen by time-ordered CV on training years: random forest (`{{metrics:selection.model}}`), feature set
+  `{{metrics:selection.feature_set}}`, predictions shrunk by {{metrics:selection.shrink}}.
 
-Notes: Figure: two-stage pipeline diagram (Role D) or Ch. 4 method figure.
+Notes: Shrinking helps because the weather signal is weak; full-size predictions carry noise.
 
 ---
 
 ## Slide 6 - Evaluation protocol - Atul
 
-<!-- Draft by B from metrics.json protocol - Atul to confirm. -->
-
-- Train and choose everything on {{metrics:years.start}}-{{metrics:years.train_end}}; test once on later years.
+- Train and choose everything on {{metrics:years.start}}-{{metrics:years.train_end}}; test once on the later years up to {{metrics:years.end}}.
 - Baseline = trend only. **Skill** = 1 − MAE(model) / MAE(trend) on the log anomaly.
 - Intervals: {{metrics:protocol.ci}}.
-- Robustness: leave-one-year-out, held-out states, ablation of feature groups.
-- Hold-out history is reported in full: {{metrics:protocol.holdout_history}}
+- Robustness: leave-one-year-out, ablation (codes only / weather only / both), grouped feature importance,
+  state-level panel vs district panel.
+- Earlier versions v1 and v2 were also tested once; all results are kept and the final model is the one CV chose.
 
 Notes: Stress that the test years were never used to choose the model.
 
@@ -112,16 +109,16 @@ Notes: Stress that the test years were never used to choose the model.
 
 ## Slide 7 - Results with confidence intervals - Atul
 
-<!-- Draft by B from metrics.json - Atul to confirm. -->
-
 - Hold-out skill **{{metrics:test.skill:pct2}}** ({{metrics:test.skill_ci_district:ci_pct2}}) on {{metrics:test.rows:int}} records;
   leave-one-year-out **{{metrics:loyo.skill:pct2}}** ({{metrics:loyo.ci:ci_pct2}}).
-- Small but above zero: weather *suggests* a real, modest improvement over the trend; anomaly R² {{metrics:test.r2_anomaly:f3}}.
-- Ablation: identity only {{metrics:ablation[set=identity_only].skill:pct2_signed}}, weather only
-  {{metrics:ablation[set=weather_only].skill:pct2_signed}}, identity + weather {{metrics:ablation[set=identity_weather].skill:pct2_signed}}.
-- Held-out states: {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}).
+- Small but above zero: weather *suggests* a real, modest improvement over the trend.
+- Anomaly R² ≈ {{metrics:test.r2_anomaly:f3}}: it lowers the typical error but explains little year-to-year variance.
+- Ablation: codes only {{metrics:ablation[set=identity_only].skill:pct2_signed}}, weather only
+  {{metrics:ablation[set=weather_only].skill:pct2_signed}}, both {{metrics:ablation[set=identity_weather].skill:pct2_signed}} - the skill comes from weather.
+- State-level panel: {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}) - signal clearer when district noise averages out.
 
-Notes: Figures: fig2_per_crop.png (per-crop skill with CI) and fig3_ablation.png. Never say "explains X% of variance".
+Notes: Figures: fig2_per_crop.png and fig3_ablation.png. Reliable crops include rice, maize and groundnut; wheat and
+Summer-season crops are not. Never say "explains X% of variance".
 
 ---
 

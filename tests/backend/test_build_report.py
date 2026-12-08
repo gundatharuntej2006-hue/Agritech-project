@@ -10,8 +10,12 @@ def test_lookup_paths_and_selectors():
     d = {"a": {"b": [10, 20]}, "s": [{"name": "T+2,P-20", "v": -3.0}, {"name": "T+1", "v": -1.0}]}
     assert br.lookup(d, "a.b.1") == 20
     assert br.lookup(d, "s[name=T+2,P-20].v") == -3.0
-    with pytest.raises(KeyError):
+    with pytest.raises(br.NotInData):
         br.lookup(d, "s[name=nope].v")
+    with pytest.raises(br.NotInData):
+        br.lookup(d, "a.b.5")
+    with pytest.raises(KeyError):                       # ambiguous selector is always an error
+        br.lookup({"s": [{"k": 1}, {"k": 1}]}, "s[k=1]")
 
 
 def test_formats():
@@ -57,10 +61,11 @@ def test_unknown_placeholder_stops_build(demo_dir, tmp_path, monkeypatch):
 
 def test_list_index_beyond_data_only_tolerated_in_demo_preview(demo_dir, tmp_path, monkeypatch):
     ch = tmp_path / "ch.md"
-    ch.write_text("{{insights:top_vulnerable.99.district}}", encoding="utf-8")
+    ch.write_text("{{insights:top_vulnerable.99.district}} {{metrics:per_crop[crop=Maize].skill:pct2}}",
+                  encoding="utf-8")
     chapters = [(str(ch), "test", "T")]
     r = br.build(demo_dir, tmp_path / "r.md", demo=True, skip_tests=True, chapters=chapters)
-    assert "[demo: n/a]" in r["out"].read_text(encoding="utf-8") and len(r["demo_gaps"]) == 1
+    assert "[demo: n/a]" in r["out"].read_text(encoding="utf-8") and len(r["demo_gaps"]) == 2
     import json as _j
     real = tmp_path / "real"
     import shutil
@@ -69,6 +74,6 @@ def test_list_index_beyond_data_only_tolerated_in_demo_preview(demo_dir, tmp_pat
         d = _j.loads(f.read_text(encoding="utf-8")); d["is_demo"] = False
         f.write_text(_j.dumps(d), encoding="utf-8")
     monkeypatch.setattr(br, "run_tests", lambda: {"passed": 1, "failed": 0, "summary": ""})
-    with pytest.raises(SystemExit, match="IndexError"):
+    with pytest.raises(SystemExit, match="NotInData"):
         br.build(real, tmp_path / "r2.md", skip_tests=True, chapters=chapters)
 
