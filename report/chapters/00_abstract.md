@@ -26,7 +26,7 @@ carries a real but small signal beyond each district's own trend; the anomaly R�
 scatter in district yields.
 
 Applying the model to historical weather shifted by +2 °C with 20% less rainfall gives a median
-model-estimated yield change of {{insights:scenarios[name=T+2,P-20].median_impact_pct:pct_value_signed}}
+model-estimated yield change of {{insights:scenarios[name=T+2,P-20].median_impact_pct:pct_value2_signed}}
 across crops with reliable skill; {{insights:top_vulnerable.0.district}} ({{insights:top_vulnerable.0.state}})
 ranks as the most exposed district. In these simulations warming accounts for most of the estimated
 loss, while a 20% change in rainfall alone moves the median little; the +2 °C results rely partly on

@@ -49,14 +49,15 @@ def clean(md, what):
 def report_md(md):
     md = clean(md, "report.md")
     # the lines above the first chapter (title, course, team, model/audit line) become the cover,
-    # which pandoc puts above the table of contents; every chapter then starts on a new page
+    # which pandoc puts above the table of contents. Chapters start on a new page through the Heading 1
+    # style in the Word step: a hard page break after a chapter that exactly fills its last page would
+    # leave a blank page.
     i = md.index("\n## ")
     title, *lines = [l.strip() for l in md[:i].splitlines() if l.strip()]
     q = lambda s: '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
     meta = ["---", f"title: {q(title.lstrip('# '))}"]
     meta += [f"{k}: {q(v)}" for k, v in zip(("subtitle", "author", "date"), lines)]
-    page_break = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
-    return "\n".join(meta + ["---", ""]) + md[i:].replace("\n## ", "\n" + page_break + "## ")
+    return "\n".join(meta + ["---", ""]) + md[i:]
 
 
 def deck_md(md, figures=ROOT / "figures" / "out"):
@@ -102,13 +103,14 @@ def export_deck(pandoc, markdown, output):
                 deck.writestr(name, reference.read(name))
 
 
-# Word finishing (layout only): cover on its own page, bordered tables with a bold repeating header row,
+# Word finishing (layout only): cover on its own page, each chapter (Heading 1) on a new page, bordered tables with a bold repeating header row,
 # justified body text (tables left-aligned and kept on one page), centred page numbers from page 2, then the table of contents is refreshed.
 WORD_PS = r"""
 $ErrorActionPreference = 'Stop'
 $w = New-Object -ComObject Word.Application; $w.Visible = $false; $w.DisplayAlerts = 0
 try {
   $d = $w.Documents.Open('__DOCX__')
+  $d.Styles.Item(-2).ParagraphFormat.PageBreakBefore = $true   # wdStyleHeading1: each chapter on a new page
   foreach ($s in 'Body Text', 'First Paragraph') { try { $d.Styles.Item($s).ParagraphFormat.Alignment = 3 } catch {} }
   foreach ($t in $d.Tables) {
     $t.Borders.Enable = $true
@@ -160,7 +162,7 @@ def main(argv=None):
         docx = build / "report.docx"
         # image paths in report.md are relative to report/build
         run([pandoc, str(md), "-o", str(docx),
-             "--toc", "--toc-depth=2", "--resource-path", str(build)], cwd=build)
+             "--toc", "--toc-depth=1", "--shift-heading-level-by=-1", "--resource-path", str(build)], cwd=build)
         out.append(f"wrote {docx.relative_to(ROOT)}")
         if not a.no_pdf:
             out.append(word_to_pdf(docx, build / "report.pdf"))

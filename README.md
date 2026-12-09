@@ -102,7 +102,12 @@ py scripts/build_report.py artifacts_demo --demo --skip-tests   # layout preview
 py scripts/build_report.py --final                             # submission -> report/build/report.md
 py scripts/build_report.py --slides                            # slides/deck.md -> slides/build/deck.md
 py scripts/export_report.py                                    # -> report.docx, report.pdf (Word), deck.pptx
+py scripts/make_evs_deck.py                                    # slides/evs_review.md -> slides/build/EVS_Review2.pptx
 ```
+
+`make_evs_deck.py` fills the department's BAIP508 Review 2 format (`slides/evs-review2-template.pptx`, 12 slides)
+from `slides/evs_review.md`. Its numbers go through `build_report.py` and its citations are renumbered into an IEEE
+list. It needs `pip install python-pptx`. Fill in the USNs on the title slide (in `slides/evs_review.md`).
 
 `export_report.py` only changes the layout. It needs pandoc (`pip install pypandoc_binary` is enough) and, for
 the PDF, Microsoft Word. It leaves out the number-trace appendix, which stays in `report.md` for the row-by-row

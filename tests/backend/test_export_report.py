@@ -75,7 +75,7 @@ def test_report_cover_page_breaks_and_no_appendix():
     assert md.startswith('---\ntitle: "My Title"\nsubtitle: "Course line"\nauthor: "Team line"\n'
                          'date: "Model version 3.0.0 | audit: 84 passed, 0 failed"\n---')
     assert "<!--" not in md and "number trace" not in md and "Skill 0.56%." in md
-    assert md.count('<w:br w:type="page"/>') == 2           # before Abstract and before chapter 1
+    assert "w:br" not in md and md.count("\n## ") == 2      # chapter breaks come from the Word heading style
 
 
 def test_deck_notes_presenter_and_figures(tmp_path):
