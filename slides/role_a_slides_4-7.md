@@ -38,15 +38,26 @@ Notes: Stress that the test years were never used to choose the model.
 
 ---
 
-## Slide 7 - Results with confidence intervals - Atul
+## Slide 7 - Hold-out results and spatial evaluation - Atul
 
-- Hold-out skill **{{metrics:test.skill:pct2}}** ({{metrics:test.skill_ci_district:ci_pct2}}) on {{metrics:test.rows:int}} records;
-  leave-one-year-out **{{metrics:loyo.skill:pct2}}** ({{metrics:loyo.ci:ci_pct2}}).
-- Small but above zero: weather *suggests* a real, modest improvement over the trend.
-- Anomaly R² {{metrics:test.r2_anomaly:f4}} (just below zero): it lowers the typical error but explains little year-to-year variance.
-- Ablation: codes only {{metrics:ablation[set=identity_only].skill:pct2_signed}}, weather only
-  {{metrics:ablation[set=weather_only].skill:pct2_signed}}, both {{metrics:ablation[set=identity_weather].skill:pct2_signed}} - the skill comes from weather.
-- State-level panel {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}) vs size-matched district panel {{metrics:spatial.district_subsampled.skill_mean:pct2}}: clearer when district noise averages out.
+- **Hold-out skill {{metrics:test.skill:pct2}}** on {{metrics:test.rows:int}} records. 95% CI {{metrics:test.skill_ci_district:ci_pct2}}.
+- **Leave-one-year-out skill {{metrics:loyo.skill:pct2}}.** 95% CI {{metrics:loyo.ci:ci_pct2}}.
+- **Anomaly R² {{metrics:test.r2_anomaly:f4}}.** Typical error fell, while explained variation remained near zero.
+- **State panel {{metrics:spatial.state.skill:pct2}}** (95% CI {{metrics:spatial.state.ci:ci_pct2}}). Size-matched district mean {{metrics:spatial.district_subsampled.skill_mean:pct2}}.
 
-Notes: Figures: fig2_per_crop.png and fig3_ablation.png. Reliable crops include rice, maize and groundnut; wheat and
-Summer-season crops are not. Never say "explains X% of variance".
+Notes: Figure: fig2_per_crop.png. The confidence interval supports a modest improvement over the trend.
+Rice, maize and groundnut gain, with intervals above zero. Wheat's interval includes zero; Summer crops are
+worse than the trend (interval below zero). Never say "explains X% of variance".
+
+---
+
+## Slide 7A - Feature-set ablation - Atul
+
+![](../../figures/out/fig3_ablation.png)
+
+Notes: Figure 3 shows hold-out weather skill by feature set with 95% confidence intervals.
+Identity codes alone produce {{metrics:ablation[set=identity_only].skill:pct2_signed}} skill.
+Weather alone produces {{metrics:ablation[set=weather_only].skill:pct2_signed}} and the combined model produces
+{{metrics:ablation[set=identity_weather].skill:pct2_signed}}. Both weather models improve on the trend baseline.
+The intervals overlap, so the comparison does not establish a difference between the two weather models.
+Say aloud: the codes alone add nothing, so the skill comes from weather.

@@ -114,7 +114,8 @@ Notes: Stress that the test years were never used to choose the model.
 - **State panel {{metrics:spatial.state.skill:pct2}}** (95% CI {{metrics:spatial.state.ci:ci_pct2}}). Size-matched district mean {{metrics:spatial.district_subsampled.skill_mean:pct2}}.
 
 Notes: Figure: fig2_per_crop.png. The confidence interval supports a modest improvement over the trend.
-Rice, maize and groundnut show clear gains. Wheat and Summer-season crops have intervals that include zero.
+Rice, maize and groundnut gain, with intervals above zero. Wheat's interval includes zero; Summer crops are
+worse than the trend (interval below zero). Never say "explains X% of variance".
 
 ---
 
@@ -127,6 +128,7 @@ Identity codes alone produce {{metrics:ablation[set=identity_only].skill:pct2_si
 Weather alone produces {{metrics:ablation[set=weather_only].skill:pct2_signed}} and the combined model produces
 {{metrics:ablation[set=identity_weather].skill:pct2_signed}}. Both weather models improve on the trend baseline.
 The intervals overlap, so the comparison does not establish a difference between the two weather models.
+Say aloud: the codes alone add nothing, so the skill comes from weather.
 
 ---
 
