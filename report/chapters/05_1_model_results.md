@@ -45,7 +45,7 @@ pattern matches a weak signal: the model's full-size predictions include noise.
 | Yield MAE, trend only (t/ha) | {{metrics:test.yield_mae_trend:f3}} |
 | Yield MAE, weather model (t/ha) | {{metrics:test.yield_mae_model:f3}} |
 | Reduction in yield MAE | {{metrics:test.yield_gain:pct2}} |
-| Anomaly R² | {{metrics:test.r2_anomaly:f3}} |
+| Anomaly R² | {{metrics:test.r2_anomaly:f4}} |
 
 The weather model's error is lower than the trend's, and the whole interval lies above zero. This
 suggests that the season's weather carries a real but small signal beyond each district's trend. The
@@ -82,8 +82,9 @@ for a weather model to explain.
 
 Kharif, the largest season, has an interval above zero, while the Rabi interval includes zero. Summer is
 the one season whose whole interval lies below zero: for Summer crops the weather model is slightly
-*worse* than the trend, so Summer estimates should be treated with caution. Winter and Whole Year have
-fewer records and wider intervals, so their higher values are descriptive.
+*worse* than the trend, so Summer estimates should be treated with caution. Winter and Whole Year show
+the highest skill, and both intervals lie above zero; they rest on fewer records, so their intervals are
+wider and their exact values less certain than Kharif's.
 
 ### 5.1.6 Ablation
 
@@ -125,8 +126,10 @@ Grouped permutation importance (increase in anomaly MAE when a group is scramble
 | Thermal time | {{metrics:importance.thermal_time:f4}} |
 
 All effects are small, consistent with the modest skill. The timing group ranks first. *When* in the
-season rain or heat occurs therefore adds information beyond seasonal totals. This is the reason for
-adding the monthly IMD features in model 3.0.0.
+season rain or heat occurs therefore adds information beyond seasonal totals. This ranking is computed
+on the test years, so it did not drive the choice of features: the monthly IMD features in model 3.0.0
+were selected by time-ordered cross-validation on the training years (Section 5.1.3). The ranking is
+consistent with that choice.
 
 ### 5.1.9 Summary
 

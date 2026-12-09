@@ -43,10 +43,10 @@ Notes: Stress that the test years were never used to choose the model.
 - Hold-out skill **{{metrics:test.skill:pct2}}** ({{metrics:test.skill_ci_district:ci_pct2}}) on {{metrics:test.rows:int}} records;
   leave-one-year-out **{{metrics:loyo.skill:pct2}}** ({{metrics:loyo.ci:ci_pct2}}).
 - Small but above zero: weather *suggests* a real, modest improvement over the trend.
-- Anomaly R² ≈ {{metrics:test.r2_anomaly:f3}}: it lowers the typical error but explains little year-to-year variance.
+- Anomaly R² {{metrics:test.r2_anomaly:f4}} (just below zero): it lowers the typical error but explains little year-to-year variance.
 - Ablation: codes only {{metrics:ablation[set=identity_only].skill:pct2_signed}}, weather only
   {{metrics:ablation[set=weather_only].skill:pct2_signed}}, both {{metrics:ablation[set=identity_weather].skill:pct2_signed}} - the skill comes from weather.
-- State-level panel: {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}) - signal clearer when district noise averages out.
+- State-level panel {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}) vs size-matched district panel {{metrics:spatial.district_subsampled.skill_mean:pct2}}: clearer when district noise averages out.
 
 Notes: Figures: fig2_per_crop.png and fig3_ablation.png. Reliable crops include rice, maize and groundnut; wheat and
 Summer-season crops are not. Never say "explains X% of variance".
