@@ -45,7 +45,7 @@ pattern matches a weak signal: the model's full-size predictions include noise.
 | Yield MAE, trend only (t/ha) | {{metrics:test.yield_mae_trend:f3}} |
 | Yield MAE, weather model (t/ha) | {{metrics:test.yield_mae_model:f3}} |
 | Reduction in yield MAE | {{metrics:test.yield_gain:pct2}} |
-| Anomaly R² | {{metrics:test.r2_anomaly:f3}} |
+| Anomaly R² | {{metrics:test.r2_anomaly:f4}} |
 
 The weather model's error is lower than the trend's, and the whole interval lies above zero. This
 suggests that the season's weather carries a real but small signal beyond each district's trend. The
