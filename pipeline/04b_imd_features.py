@@ -26,6 +26,7 @@ feats = pd.DataFrame(rows)
 mu = (feats[feats.crop_year <= TRAIN_END].groupby(["point_id", "season"])[IMD_NORM]
       .mean().add_prefix("mu_").reset_index())
 feats = imd_departures(feats, mu)
+Path("data/processed").mkdir(parents=True, exist_ok=True)  # git-ignored: absent on a fresh clone
 feats.to_parquet("data/processed/imd_features.parquet", index=False)
 mu.to_parquet("artifacts/imd_normals.parquet", index=False)
 print(f"{len(feats)} IMD feature rows, {feats.point_id.nunique()} districts")

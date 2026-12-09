@@ -28,6 +28,7 @@ mu = compute_normals(feats, feats.crop_year <= TRAIN_END)
 feats = departures_df(feats, mu)
 
 Path("artifacts").mkdir(exist_ok=True)
+Path("data/processed").mkdir(parents=True, exist_ok=True)  # git-ignored: absent on a fresh clone
 feats.to_parquet("data/processed/season_features.parquet", index=False)
 mu.to_parquet("artifacts/normals.parquet", index=False)  # needed by the simulator
 print(f"{len(feats)} season-feature rows, {feats.point_id.nunique()} points")
