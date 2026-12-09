@@ -13,7 +13,8 @@
 | 4 | Why direct regression misleads (Experiment 1) | A | metrics.json experiment1 |
 | 5 | Two-stage method and features | A | Ch. 4 |
 | 6 | Evaluation protocol | A | Ch. 4 |
-| 7 | Results with CI; ablation and spatial | A | metrics.json, fig2 |
+| 7 | Hold-out results and spatial evaluation | A | metrics.json, fig2 |
+| 7A | Feature-set ablation | A | metrics.json, fig3 |
 | 8 | Climate scenarios | C | insights.json, fig4 |
 | 9 | Vulnerability map | C | fig5 |
 | 10 | Crop response curves; drought years | C | fig6, drought |
@@ -55,16 +56,14 @@ develops next. Keep to 60 seconds.
 
 ## Slide 3 - Data: {{metrics:data.series_ge_min_years:int}} district-crop-season-year records
 
-- Crop statistics: DES / Ministry of Agriculture district-wise area, production and yield,
-  {{metrics:years.start}}-{{metrics:years.end}}.
-- Weather: NASA POWER daily (temperature, rain, humidity, wind, radiation, soil wetness) and IMD gridded
-  rainfall (0.25°) and temperature (1°) averaged over district boundaries (GADM 4.1).
-- After every quality filter: {{metrics:data.districts:int}} districts, {{metrics:data.crops:int}} crops,
-  {{metrics:data.states:int}} states/UTs, {{metrics:data.series:int}} district-crop-season series.
-- Data funnel from {{metrics:data.raw:int}} raw records - every step is logged and audited.
+- District crop area, production and yield from DES, {{metrics:years.start}}–{{metrics:years.end}}.
+- Daily NASA POWER weather and gridded IMD rainfall and temperature matched to GADM districts.
+- Final panel: {{metrics:data.districts:int}} districts, {{metrics:data.crops:int}} crops,
+  {{metrics:data.states:int}} states and union territories.
 
-Notes: Figure: fig1_funnel.png (data funnel from filter_log.json, Role D). Mention that crops reported in bales or
-nuts are excluded and every district name match was checked by hand.
+Notes: Figure: fig1_funnel.png. Trace the funnel from {{metrics:data.raw:int}} raw records to
+{{metrics:data.series:int}} district-crop-season series. IMD grids are 0.25° for rain and 1° for temperature.
+The pipeline excludes crops reported in bales or nuts and checks district name matches.
 
 ---
 
@@ -107,18 +106,27 @@ Notes: Stress that the test years were never used to choose the model.
 
 ---
 
-## Slide 7 - Results with confidence intervals - Atul
+## Slide 7 - Hold-out results and spatial evaluation - Atul
 
-- Hold-out skill **{{metrics:test.skill:pct2}}** ({{metrics:test.skill_ci_district:ci_pct2}}) on {{metrics:test.rows:int}} records;
-  leave-one-year-out **{{metrics:loyo.skill:pct2}}** ({{metrics:loyo.ci:ci_pct2}}).
-- Small but above zero: weather *suggests* a real, modest improvement over the trend.
-- Anomaly R² {{metrics:test.r2_anomaly:f4}} (just below zero): it lowers the typical error but explains little year-to-year variance.
-- Ablation: codes only {{metrics:ablation[set=identity_only].skill:pct2_signed}}, weather only
-  {{metrics:ablation[set=weather_only].skill:pct2_signed}}, both {{metrics:ablation[set=identity_weather].skill:pct2_signed}} - the skill comes from weather.
-- State-level panel {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}) vs size-matched district panel {{metrics:spatial.district_subsampled.skill_mean:pct2}}: clearer when district noise averages out.
+- **Hold-out skill {{metrics:test.skill:pct2}}** on {{metrics:test.rows:int}} records. 95% CI {{metrics:test.skill_ci_district:ci_pct2}}.
+- **Leave-one-year-out skill {{metrics:loyo.skill:pct2}}.** 95% CI {{metrics:loyo.ci:ci_pct2}}.
+- **Anomaly R² {{metrics:test.r2_anomaly:f4}}.** Typical error fell, while explained variation remained near zero.
+- **State panel {{metrics:spatial.state.skill:pct2}}** (95% CI {{metrics:spatial.state.ci:ci_pct2}}). Size-matched district mean {{metrics:spatial.district_subsampled.skill_mean:pct2}}.
 
-Notes: Figures: fig2_per_crop.png and fig3_ablation.png. Reliable crops include rice, maize and groundnut; wheat and
-Summer-season crops are not. Never say "explains X% of variance".
+Notes: Figure: fig2_per_crop.png. The confidence interval supports a modest improvement over the trend.
+Rice, maize and groundnut show clear gains. Wheat and Summer-season crops have intervals that include zero.
+
+---
+
+## Slide 7A - Feature-set ablation - Atul
+
+![](../../figures/out/fig3_ablation.png)
+
+Notes: Figure 3 shows hold-out weather skill by feature set with 95% confidence intervals.
+Identity codes alone produce {{metrics:ablation[set=identity_only].skill:pct2_signed}} skill.
+Weather alone produces {{metrics:ablation[set=weather_only].skill:pct2_signed}} and the combined model produces
+{{metrics:ablation[set=identity_weather].skill:pct2_signed}}. Both weather models improve on the trend baseline.
+The intervals overlap, so the comparison does not establish a difference between the two weather models.
 
 ---
 
@@ -178,21 +186,14 @@ backup recording figures/out/role_d_viva.webm.
 
 ## Slide 12 - Testing and audit: every number on these slides is checked
 
-- **Independent audit** (`scripts/audit.py`): recomputes the headline skill, its interval, per-crop skill,
-  LOYO, drought skill and the vulnerability ranking from the raw prediction files -
-  {{audit:passed}} of {{audit:total}} checks passed on the final artefacts.
-- **Automated tests:** {{tests:passed}} tests (pipeline core, API, insights) plus frontend tests, run
-  on every pull request in GitHub Actions.
-- **The app cannot show invented or stale numbers:** four model states (trained / demo /
-  training_required / error); demo data always labelled; climate insights only shown if built on the
-  loaded model version.
-- **Same code for training and the simulator:** a zero weather change reproduces the stored prediction
-  exactly.
-- One command: `docker compose up`.
+- **Independent audit:** {{audit:passed}} of {{audit:total}} checks passed on the final artefacts.
+- **Automated tests:** {{tests:passed}} pipeline, API and insights tests. Frontend tests also run in CI.
+- **Model status:** The app labels demo data and checks that climate insights match the loaded model.
+- **Simulator:** A zero weather adjustment reproduces the stored prediction.
 
-Notes: If asked "how do you know the numbers are right?": the audit recomputes them from the raw
-predictions, and the report itself is generated from metrics.json and insights.json - nobody types a
-result. Show the audit output in the terminal if time allows.
+Notes: Walk through the four app states if asked. The audit recomputes skill, confidence intervals,
+drought results and district rankings. The report reads metrics.json and insights.json. Start the
+integrated app with `docker compose up`.
 
 ---
 

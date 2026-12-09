@@ -3,7 +3,7 @@
     py scripts/build_report.py            # first: report/build/report.md (numbers traced, audit + tests run)
     py scripts/build_report.py --slides   #        slides/build/deck.md
     py scripts/export_report.py           # report/build/report.docx (+ .pdf on Windows with Word)
-                                          # slides/build/deck.pptx (text draft; Role D applies the design)
+                                          # slides/build/deck.pptx (EVS slide template)
 
 Needs pandoc on PATH, or `pip install pypandoc_binary`. This script only changes layout and never
 touches a number. It refuses a demo build, drops HTML comments and the number-trace appendix (that
@@ -16,11 +16,14 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
+SLIDE_TEMPLATE = ROOT / "slides" / "evs-reference.pptx"
 COMMENT = re.compile(r"<!--.*?-->\n?", re.S)
 APPENDIX = re.compile(r"^## Appendix - number trace.*", re.S | re.M)
-SLIDE_TITLE = re.compile(r"^## Slide \d+ - (.+?)(?: - (Atul|Tharun|Ritika|Kunal)| \((all)\))?\s*$", re.M)
+SLIDE_TITLE = re.compile(r"^## Slide \d+[A-Z]? - (.+?)(?: - (Atul|Tharun|Ritika|Kunal)| \((all)\))?\s*$", re.M)
+NUMERIC_MINUS = re.compile(r"(?<![\w-])-(?=\d)")
 
 
 def pandoc_exe():
@@ -57,7 +60,7 @@ def report_md(md):
 
 
 def deck_md(md, figures=ROOT / "figures" / "out"):
-    md = clean(md, "deck.md")
+    md = NUMERIC_MINUS.sub("−", clean(md, "deck.md"))
     md = md[md.index("## Slide 1"):]                       # drop the provenance line and the outline table
     slides = []
     for chunk in re.split(r"\n---\n", md):
@@ -87,6 +90,16 @@ def run(args, cwd):
         sys.exit(f"{args[0]} failed:\n{r.stderr}")
     if r.stderr.strip():
         print(r.stderr.strip())
+
+
+def export_deck(pandoc, markdown, output):
+    run([pandoc, str(markdown), "-o", str(output), "--from=markdown-implicit_figures", "--slide-level=2",
+         "--reference-doc", str(SLIDE_TEMPLATE)], cwd=output.parent)
+    # Pandoc keeps the slide master's image relationships but omits its media.
+    with ZipFile(SLIDE_TEMPLATE) as reference, ZipFile(output, "a", ZIP_DEFLATED) as deck:
+        for name in reference.namelist():
+            if name.startswith("ppt/media/evs-emblem-") and name not in deck.namelist():
+                deck.writestr(name, reference.read(name))
 
 
 # Word finishing (layout only): cover on its own page, bordered tables with a bold repeating header row,
@@ -157,7 +170,7 @@ def main(argv=None):
             dmd = Path(tmp) / "deck.md"
             dmd.write_text(deck_md(deck.read_text(encoding="utf-8")), encoding="utf-8")
             pptx = deck.with_suffix(".pptx")
-            run([pandoc, str(dmd), "-o", str(pptx), "--slide-level=2"], cwd=deck.parent)
+            export_deck(pandoc, dmd, pptx)
             out.append(f"wrote {pptx.relative_to(ROOT)}")
         else:
             out.append("slides/build/deck.md missing - run py scripts/build_report.py --slides for the .pptx")

@@ -45,10 +45,18 @@ Notes: Introduce the team.
 
 ## Slide 7 - Results - Atul
 
-- skill
+- skill -0.04% in 2011-2020
 
 Notes: Figures: fig2_a.png and
 fig9_missing.png.
+
+---
+
+## Slide 7A - Feature-set ablation - Atul
+
+![Ablation](../../figures/out/fig3_ablation.png)
+
+Notes: Identity-only skill was -0.10%.
 
 ---
 
@@ -76,10 +84,12 @@ def test_deck_notes_presenter_and_figures(tmp_path):
     assert "Deck outline" not in md and "number trace" not in md and "Notes:" not in md
     assert "## Title slide\n" in md and "::: notes\nIntroduce the team.\n:::" in md
     assert "## Results\n" in md and "Presenter: Atul" in md
+    assert "## Feature-set ablation\n\n![Ablation](../../figures/out/fig3_ablation.png)" in md
+    assert "skill −0.04% in 2011-2020" in md and "skill was −0.10%." in md
     assert "## Limits\n" in md and "Presenter: all" in md
     assert f"![]({(tmp_path / 'fig2_a.png').as_posix()})" in md and "{.columns}" in md
     assert "fig9_missing.png)" not in md                    # a figure that does not exist is not linked
-    assert md.count("\n---\n") == 2
+    assert md.count("\n---\n") == 3
 
 
 def test_demo_build_refused():

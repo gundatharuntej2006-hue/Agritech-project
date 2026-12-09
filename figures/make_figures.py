@@ -96,7 +96,7 @@ def skill_figure(rows, label_key, title, *, tall=False):
         ax.vlines((low, high), y - 0.12, y + 0.12, color=INK, lw=1)
         edge = min(skill, low) if skill < 0 else max(skill, high)
         rounded = round(skill, 2)
-        label = f"{rounded:+.2f}%" if rounded else "0.00%"
+        label = f"{rounded:+.2f}%".replace("-", "−") if rounded else "0.00%"
         ax.annotate(label, (edge, y), textcoords="offset points",
                     xytext=(-5 if skill < 0 else 5, 0), ha="right" if skill < 0 else "left",
                     va="center", fontsize=8)
@@ -131,7 +131,8 @@ def scenarios_figure(insights):
         else:
             ax.barh(y, value, height=0.53, color=LOSS if value < 0 else GAIN)
             rounded = round(value, 2)
-            ax.annotate(f"{rounded:+.2f}%" if rounded else "0.00%", (value, y),
+            label = f"{rounded:+.2f}%".replace("-", "−") if rounded else "0.00%"
+            ax.annotate(label, (value, y),
                         xytext=(-5 if value < 0 else 5, 0), textcoords="offset points",
                         ha="right" if value < 0 else "left", va="center", color=INK)
         share = row["share_out_of_range"]
@@ -142,7 +143,7 @@ def scenarios_figure(insights):
             f"{row['temp_delta_c']:+g} °C" if row["temp_delta_c"] else "",
             f"{row['rain_delta_pct']:+g}% rain" if row["rain_delta_pct"] else "",
         ]
-        labels.append(", ".join(filter(None, changes)) or row["name"])
+        labels.append(", ".join(filter(None, changes)).replace("-", "−") or row["name"])
     # The paper reports medians over the reliable district–crop–season groups.
     ax.set_yticks(range(len(rows)), labels)
     ax.set_ylim(len(rows) - 0.5, -0.5)
