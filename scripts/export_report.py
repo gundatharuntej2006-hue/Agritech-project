@@ -89,18 +89,44 @@ def run(args, cwd):
         print(r.stderr.strip())
 
 
+# Word finishing (layout only): cover on its own page, bordered tables with a bold repeating header row,
+# justified body text (tables left-aligned and kept on one page), centred page numbers from page 2, then the table of contents is refreshed.
+WORD_PS = r"""
+$ErrorActionPreference = 'Stop'
+$w = New-Object -ComObject Word.Application; $w.Visible = $false; $w.DisplayAlerts = 0
+try {
+  $d = $w.Documents.Open('__DOCX__')
+  foreach ($s in 'Body Text', 'First Paragraph') { try { $d.Styles.Item($s).ParagraphFormat.Alignment = 3 } catch {} }
+  foreach ($t in $d.Tables) {
+    $t.Borders.Enable = $true
+    $t.Range.ParagraphFormat.Alignment = 0; $t.Range.ParagraphFormat.KeepWithNext = $true
+    $t.Rows.AllowBreakAcrossPages = $false
+    $h = $t.Rows.Item(1); $h.Range.Font.Bold = $true; $h.HeadingFormat = $true
+    $h.Shading.BackgroundPatternColor = 15132390
+    $t.AutoFitBehavior(1); $t.AutoFitBehavior(2)
+  }
+  foreach ($p in $d.Paragraphs) {
+    if ($p.Range.Text.Trim() -eq 'Table of Contents') { $p.Format.PageBreakBefore = $true; break }
+  }
+  $d.Paragraphs.Item(1).SpaceBefore = 160
+  $sec = $d.Sections.Item(1); $sec.PageSetup.DifferentFirstPageHeaderFooter = $true
+  [void]$sec.Footers.Item(1).PageNumbers.Add(1, $false)
+  foreach ($toc in $d.TablesOfContents) { $toc.Update() }
+  $d.Save(); $d.SaveAs2('__PDF__', 17); $d.Close()
+} finally { if ($d) { try { $d.Close([ref]0) } catch {} }; $w.Quit([ref]0) }
+"""
+
+
 def word_to_pdf(docx, pdf):
-    """Use Word (COM) so the table of contents gets page numbers. Skipped if Word is absent."""
-    ps = (f"$w = New-Object -ComObject Word.Application; $w.Visible = $false; "
-          f"try {{ $d = $w.Documents.Open('{docx}'); $d.TablesOfContents | ForEach-Object {{ $_.Update() }}; "
-          f"$d.Save(); $d.SaveAs2('{pdf}', 17); $d.Close() }} finally {{ $w.Quit() }}")
+    """Finish the layout in Word (COM) and save the PDF. Skipped if Word is absent."""
+    ps = WORD_PS.replace("__DOCX__", str(docx)).replace("__PDF__", str(pdf))
     try:
         r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
                            timeout=300)
     except (FileNotFoundError, subprocess.TimeoutExpired) as e:
         return f"PDF skipped ({type(e).__name__}); open the .docx in Word and save as PDF"
     if r.returncode or not Path(pdf).exists():
-        return f"PDF skipped (Word not available: {r.stderr.strip()[:200]}); save the .docx as PDF by hand"
+        return f"PDF skipped (Word step failed: {r.stderr.strip()[:300]}); save the .docx as PDF by hand"
     return f"wrote {Path(pdf).relative_to(ROOT)}"
 
 

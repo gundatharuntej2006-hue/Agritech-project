@@ -49,8 +49,10 @@ PH = re.compile(r"\{\{\s*(\w+):([^}]+?)\s*\}\}")
 
 
 def _unsign_zero(s):
-    """'-0.0%' / '+0.00' -> '0.0%' / '0.00': a value that rounds to zero carries no sign."""
-    return s[1:] if s[:1] in "+-" and not any(c in "123456789" for c in s) else s
+    """'-0.0%' / '+0.00' -> '0.0%' / '0.00': a value that rounds to zero carries no sign.
+    A remaining minus is the typographic minus sign (U+2212), as typed in the chapters ('−20%')."""
+    s = s[1:] if s[:1] in "+-" and not any(c in "123456789" for c in s) else s
+    return s.replace("-", "−")
 
 
 class NullValue(ValueError):
@@ -63,7 +65,7 @@ def fmt(v, how):
     if how in ("ci_pct", "ci_pct2", "ci_f3"):
         lo, hi = v
         nd = 2 if how == "ci_pct2" else 1
-        f = (lambda x: _unsign_zero(f"{100 * x:.{nd}f}%")) if how != "ci_f3" else (lambda x: f"{x:.3f}")
+        f = (lambda x: _unsign_zero(f"{100 * x:.{nd}f}%")) if how != "ci_f3" else (lambda x: _unsign_zero(f"{x:.3f}"))
         return f"{f(lo)} to {f(hi)}"
     if how == "list":
         return ", ".join(str(x) for x in v)

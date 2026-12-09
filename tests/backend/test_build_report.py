@@ -20,7 +20,8 @@ def test_lookup_paths_and_selectors():
 
 def test_formats():
     assert br.fmt(0.1234, "pct") == "12.3%" and br.fmt(0.05, "pct_signed") == "+5.0%"
-    assert br.fmt(-4.26, "pct_value_signed") == "-4.3%"
+    assert br.fmt(-4.26, "pct_value_signed") == "−4.3%"           # typographic minus, as in the chapters
+    assert br.fmt([-0.0123, 0.004], "ci_pct2") == "−1.23% to 0.40%" and br.fmt(-0.0004, "f4") == "−0.0004"
     assert br.fmt([0.01, 0.2], "ci_pct") == "1.0% to 20.0%" and br.fmt(174647, "int") == "174,647"
     assert br.fmt(0.00555, "pct2") == "0.56%" and br.fmt([0.00328, 0.00774], "ci_pct2") == "0.33% to 0.77%"
     # a value that rounds to zero has no sign (no "-0.0%" in the report)
