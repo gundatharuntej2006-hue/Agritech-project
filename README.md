@@ -106,7 +106,7 @@ py scripts/export_report.py                                    # -> report.docx,
 
 `export_report.py` only changes the layout. It needs pandoc (`pip install pypandoc_binary` is enough) and, for
 the PDF, Microsoft Word. It leaves out the number-trace appendix, which stays in `report.md` for the row-by-row
-check. The `.pptx` is a text draft with the figures named in the speaker notes; Role D applies the template.
+check. The PowerPoint export uses `slides/evs-reference.pptx`, based on the BMSIT&M EVS Review 1 layout. The ablation chart, marked Slide 7A in the source, appears immediately after the hold-out results. The source keeps the existing slide identifiers for presenter references.
 
 Viva notes for Role B: [report/viva_role_b.md](report/viva_role_b.md).
 

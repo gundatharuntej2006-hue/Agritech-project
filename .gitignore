@@ -22,6 +22,7 @@ artifacts/v2/*
 !artifacts/v1/metrics.json
 !artifacts/v2/metrics.json
 !artifacts/insights/
+/artifacts/insights/districts.geojson
 *.zip
 docs/src/*.html
 # frontend (Role D)
