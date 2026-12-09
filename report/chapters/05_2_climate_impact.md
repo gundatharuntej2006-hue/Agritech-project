@@ -4,19 +4,19 @@ This analysis uses the `artifacts-v1.2` release.
 
 ### Weather scenarios
 
-We compare five changes to daily weather observed during the 2011–2020 crop years. The scenarios add 1 °C or 2 °C to daily minimum, mean and maximum temperatures, change daily precipitation by −20% or +20%, or combine +2 °C with −20% precipitation. The scenarios apply these shifts to NASA POWER and to the IMD daily observations used by the selected model. For each district, crop, season and year, the trained model predicts a log yield anomaly from the observed weather and again from the perturbed weather. Both runs recompute the model's seasonal and monthly inputs using the same training-period weather normals. The yield impact in percent is `100 × [exp(a_scenario − a_observed) − 1]`. The same underlying yield trend applies to both predictions and cancels in the comparison.
+We compare five changes to daily weather observed during the {{insights:baseline_years.0}}–{{insights:baseline_years.1}} crop years. The scenarios add 1 °C or 2 °C to daily minimum, mean and maximum temperatures, change daily precipitation by −20% or +20%, or combine +2 °C with −20% precipitation. The scenarios apply these shifts to NASA POWER and to the IMD daily observations used by the selected model. For each district, crop, season and year, the trained model predicts a log yield anomaly from the observed weather and again from the perturbed weather. Both runs recompute the model's seasonal and monthly inputs using the same training-period weather normals. The yield impact in percent is `100 × [exp(a_scenario − a_observed) − 1]`. The same underlying yield trend applies to both predictions and cancels in the comparison.
 
 Regional warming motivates the temperature sensitivity tests [26]. The magnitudes are uniform changes to historical weather, chosen for comparison. The resulting yield changes describe how the fitted model responds to those perturbations.
 
-| Scenario | Median impact across reliable district–crop–season groups (%) | Mean share outside the training range |
+| Scenario | Median yield change | Mean share outside training range |
 | --- | --- | --- |
-| +1 °C | {{insights:scenarios[name=T+1].median_impact_pct:pct_value_signed}} | {{insights:scenarios[name=T+1].share_out_of_range:pct}} |
-| +2 °C | {{insights:scenarios[name=T+2].median_impact_pct:pct_value_signed}} | {{insights:scenarios[name=T+2].share_out_of_range:pct}} |
-| −20% rainfall | {{insights:scenarios[name=P-20].median_impact_pct:pct_value_signed}} | {{insights:scenarios[name=P-20].share_out_of_range:pct}} |
-| +20% rainfall | {{insights:scenarios[name=P+20].median_impact_pct:pct_value_signed}} | {{insights:scenarios[name=P+20].share_out_of_range:pct}} |
-| +2 °C and −20% rainfall | {{insights:scenarios[name=T+2,P-20].median_impact_pct:pct_value_signed}} | {{insights:scenarios[name=T+2,P-20].share_out_of_range:pct}} |
+| +1 °C | {{insights:scenarios[name=T+1].median_impact_pct:pct_value2_signed}} | {{insights:scenarios[name=T+1].share_out_of_range:pct}} |
+| +2 °C | {{insights:scenarios[name=T+2].median_impact_pct:pct_value2_signed}} | {{insights:scenarios[name=T+2].share_out_of_range:pct}} |
+| −20% rainfall | {{insights:scenarios[name=P-20].median_impact_pct:pct_value2_signed}} | {{insights:scenarios[name=P-20].share_out_of_range:pct}} |
+| +20% rainfall | {{insights:scenarios[name=P+20].median_impact_pct:pct_value2_signed}} | {{insights:scenarios[name=P+20].share_out_of_range:pct}} |
+| +2 °C and −20% rainfall | {{insights:scenarios[name=T+2,P-20].median_impact_pct:pct_value2_signed}} | {{insights:scenarios[name=T+2,P-20].share_out_of_range:pct}} |
 
-A crop enters the headline scenario summaries when the lower bound of its hold-out skill confidence interval exceeds zero. The training-range share counts seasons where at least one observed model input lies outside its training bounds. The model fills missing inputs with training medians. The range check uses observed inputs, so an unavailable month in a short season does not count as extrapolation. The out-of-range share accompanies each +2 °C result because the model has less support for those seasons.
+The medians summarize reliable district–crop–season groups. A crop enters the headline scenario summaries when the lower bound of its hold-out skill confidence interval exceeds zero. The training-range share counts seasons where at least one observed model input lies outside its training bounds. The model fills missing inputs with training medians. The range check uses observed inputs, so an unavailable month in a short season does not count as extrapolation. The out-of-range share accompanies each +2 °C result because the model has less support for those seasons.
 
 The warming scenarios have larger median losses than either rainfall-only change in these simulations. The combined scenario has the largest median decline, and its out-of-range share shows that the estimated magnitude relies partly on extrapolation.
 

@@ -124,14 +124,12 @@ Summer-season crops are not. Never say "explains X% of variance".
 
 ## Slide 8 - Climate scenarios - Ritika
 
-<!-- Draft by B from Ch. 5.2 - Ritika to confirm. -->
-
-- Historical 2011-2020 weather shifted uniformly; the model re-predicts every reliable district-crop-season.
-- Median yield change: +1 °C {{insights:scenarios[name=T+1].median_impact_pct:pct_value_signed}},
-  +2 °C {{insights:scenarios[name=T+2].median_impact_pct:pct_value_signed}},
-  −20% rain {{insights:scenarios[name=P-20].median_impact_pct:pct_value_signed}},
-  +20% rain {{insights:scenarios[name=P+20].median_impact_pct:pct_value_signed}},
-  +2 °C & −20% rain **{{insights:scenarios[name=T+2,P-20].median_impact_pct:pct_value_signed}}**.
+- Uniform shifts to weather from the {{insights:baseline_years.0}}–{{insights:baseline_years.1}} crop years.
+- Median yield changes for +1 °C ({{insights:scenarios[name=T+1].median_impact_pct:pct_value2_signed}}),
+  +2 °C ({{insights:scenarios[name=T+2].median_impact_pct:pct_value2_signed}}),
+  −20% rain ({{insights:scenarios[name=P-20].median_impact_pct:pct_value2_signed}}),
+  +20% rain ({{insights:scenarios[name=P+20].median_impact_pct:pct_value2_signed}}),
+  and +2 °C with −20% rain (**{{insights:scenarios[name=T+2,P-20].median_impact_pct:pct_value2_signed}}**).
 - At +2 °C, {{insights:scenarios[name=T+2].share_out_of_range:pct}} of seasons fall outside the training range.
 - Model estimates from historical weather-yield relations, **not forecasts**.
 
