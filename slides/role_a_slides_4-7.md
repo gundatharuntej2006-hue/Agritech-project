@@ -46,7 +46,7 @@ Notes: Stress that the test years were never used to choose the model.
 - Anomaly R² {{metrics:test.r2_anomaly:f4}} (just below zero): it lowers the typical error but explains little year-to-year variance.
 - Ablation: codes only {{metrics:ablation[set=identity_only].skill:pct2_signed}}, weather only
   {{metrics:ablation[set=weather_only].skill:pct2_signed}}, both {{metrics:ablation[set=identity_weather].skill:pct2_signed}} - the skill comes from weather.
-- State-level panel: {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}) - signal clearer when district noise averages out.
+- State-level panel {{metrics:spatial.state.skill:pct2}} ({{metrics:spatial.state.ci:ci_pct2}}) vs size-matched district panel {{metrics:spatial.district_subsampled.skill_mean:pct2}}: clearer when district noise averages out.
 
 Notes: Figures: fig2_per_crop.png and fig3_ablation.png. Reliable crops include rice, maize and groundnut; wheat and
 Summer-season crops are not. Never say "explains X% of variance".

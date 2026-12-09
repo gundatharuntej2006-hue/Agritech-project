@@ -27,7 +27,7 @@ crop.
 District names in the crop file are matched to GADM districts by state and by Jaro–Winkler similarity
 (threshold 0.84), with old state names mapped to current ones and every match checked by hand. Each
 crop–season series must have at least 10 years of data. The panel keeps
-{{metrics:data.series_ge_min_years:int}} records in {{metrics:data.series:int}} district–crop–season
+{{metrics:data.series_ge_min_years:int}} district–crop–season–year records in {{metrics:data.series:int}} district–crop–season
 series, covering {{metrics:data.districts:int}} districts, {{metrics:data.crops:int}} crops and
 {{metrics:data.states:int}} states and union territories.
 
